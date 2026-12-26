@@ -85,3 +85,8 @@ I'm a Forward Deployed AI Engineer, senior software engineer and technical found
 - [ReachFlyAI](https://reachflyai.com/)
 
 If this guide helps, star it, share feedback through Issues, or propose improvements through a pull request.
+
+
+## Runnable cryptographic inventory lab
+
+Run `python inventory.py --self-test`, `python inventory.py --demo`, or `python inventory.py assets.csv` (Python 3.10+). CSV columns: asset,algorithm,purpose,owner,retention_years,vendor_readiness. Vendor readiness must be supported, unsupported or unknown. This offline heuristic flags missing inventory metadata, common classical public-key dependencies and standardized PQC placeholders requiring further validation. Three synthetic checks are included. It does not scan infrastructure, implement cryptographic algorithms, validate protocols or certify quantum safety. Use authorized, non-sensitive data and review unknown/hybrid algorithms manually. See [Production AI Security Checklist](https://github.com/umairinam76/Production-AI-Security-Checklist).
