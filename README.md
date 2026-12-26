@@ -2,6 +2,8 @@
 
 **Post-quantum cryptography (PQC), crypto-agility and migration readiness for software engineers.** Maintained by Umair Inam (Muhammad Umair).
 
+[Use the SaaS readiness checklist](./readiness-checklist.md) to record owners, vendor evidence, compatibility tests and rollback decisions.
+
 ## What is post-quantum security?
 
 PQC is cryptography designed to resist attacks from both classical and future quantum computers. A sufficiently capable quantum computer would threaten important public-key constructions such as RSA and elliptic-curve cryptography. PQC is not a replacement for secure authentication, authorization, endpoint protection, sound key management or application security. It is one part of a broader security strategy; no system should be described as guaranteed quantum-proof.
