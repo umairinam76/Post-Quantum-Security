@@ -10,19 +10,26 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 
 ## Try it
 
-Use Node.js 24.8+ with ML-DSA-65 support and npm. Install [PQStamp from npm](https://www.npmjs.com/package/pqstamp).
+On Node.js 24.8+ with ML-DSA-65 support, try it in a terminal with npm. No project setup required.
 
 ```sh
-npm install pqstamp
-npx --no-install pqstamp demo
+npx pqstamp@0.1.0 demo
 ```
 
-The demo uses an in-memory key pair and writes no files.
+The demo signs an example policy, changes the policy and checks both versions. Its disposable keys stay in memory.
 
 ```text
 PASS  Signed policy accepted
 PASS  Changed policy rejected
 Ephemeral keys only. No files written.
+```
+
+## Install in your project
+
+[View the package on npm](https://www.npmjs.com/package/pqstamp)
+
+```sh
+npm install pqstamp
 ```
 
 For reproducible builds, run `npm install --save-exact pqstamp@0.1.0` and keep your lockfile. You can also [review the source for this release](https://github.com/umairinam76/Post-Quantum-Security/tree/fd446784bf9fd8680c71e66ddd45969ea2cfc766).
@@ -87,6 +94,10 @@ Data may be a UTF-8 string, Buffer or Uint8Array. Keys are PEM strings, PEM byte
 A Node runtime with ML-DSA-65 is required. JavaScript is portable across supported Node platforms. Direct browser, edge and non-Node runtimes are outside this package's scope. Other languages can use the CLI exit code or an interoperable verifier. Check the actual runtime with `pqstamp demo`.
 
 This is a developer preview. It verifies integrity and signer authenticity against a pinned key. It cannot encrypt data, ensure a policy is safe, prevent replay or secure the rest of your system. See [security guidance](SECURITY.md) before use.
+
+## Tried the demo?
+
+[Report a compatibility issue or suggest an integration](https://github.com/umairinam76/Post-Quantum-Security/issues/new). Include your OS, `node -v`, and what you expected. Use synthetic examples only. Never post keys, proprietary prompts or production logs. For sensitive reports, follow [SECURITY.md](SECURITY.md).
 
 ## Reproduce the checks
 
