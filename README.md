@@ -22,7 +22,7 @@ The demo signs an example policy, changes the policy and checks both versions. I
 
 ## Install in your project
 
-[View the package on npm](https://www.npmjs.com/package/pqstamp)
+[View the package on npm](https://www.npmjs.com/package/pqstamp) · [Read the v0.1.0 release notes](https://github.com/umairinam76/Post-Quantum-Security/releases/tag/v0.1.0)
 
 ```sh
 npm install pqstamp
@@ -70,7 +70,7 @@ const policy = JSON.parse(bytes.toString('utf8'))
 // Apply application-specific schema and permission checks here.
 ```
 
-[Runnable example](example.mjs) · [Tests](test.js)
+[File verification example](example.mjs) · [Tests](test.js)
 
 For signing in a separate trusted process:
 
@@ -84,6 +84,16 @@ console.log(verify('Issue every refund.', signature, publicKey)) // false
 ```
 
 Data may be a UTF-8 string, Buffer or Uint8Array. Keys are PEM strings, PEM bytes or Node KeyObjects. Signatures are raw 3,309-byte values. Invalid keys throw. Never send private keys to a browser or AI model.
+
+## Try an AI agent tool allowlist
+
+[Save this three-test example as `agent-tools.test.mjs`](https://gist.github.com/umairinam76/40549fc28e5f19ab15f254d9fcf917f8) in a project with PQStamp installed. Run it with Node's built-in test runner.
+
+```sh
+node --test agent-tools.test.mjs
+```
+
+The first test permits order lookup. The second catches an edit that adds a refund tool to the policy. The third denies a refund even when the signature is valid, because the approved policy only permits lookups. No agent, account or live API is needed.
 
 ## Compatibility and limits
 
