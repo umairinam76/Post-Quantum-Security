@@ -6,6 +6,8 @@
 
 PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, account, API key or telemetry. Suitable for small prompts, agent policies, configuration files and release manifests.
 
+[Read the Node.js walkthrough on DEV](https://dev.to/umairinam/would-your-ai-agent-notice-an-edited-policy-verify-files-with-ml-dsa-in-nodejs-2j1l) · [Check the latest platform tests](https://github.com/umairinam76/Post-Quantum-Security/actions/workflows/test.yml)
+
 ## Try it
 
 Use Node.js 24.8+ with ML-DSA-65 support and npm. Install from this public GitHub repo. The npm registry name is not required.
