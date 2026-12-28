@@ -8,10 +8,10 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 
 ## Try it
 
-Use Node.js 24.8+ with ML-DSA-65 support, npm and Git. Install from this public GitHub repo. The npm registry name is not required.
+Use Node.js 24.8+ with ML-DSA-65 support and npm. Install from this public GitHub repo. The npm registry name is not required.
 
 ```sh
-npm install github:umairinam76/Post-Quantum-Security
+npm install https://codeload.github.com/umairinam76/Post-Quantum-Security/tar.gz/fd446784bf9fd8680c71e66ddd45969ea2cfc766
 npx --no-install pqstamp demo
 ```
 
@@ -23,7 +23,7 @@ PASS  Changed policy rejected
 Ephemeral keys only. No files written.
 ```
 
-For a reproducible build, append `#<reviewed-commit-sha>` to the GitHub dependency and keep the npm lockfile. Production deployments should use a reviewed immutable version.
+The installation above pins the tested commit and requires no Git client. With Git configured for GitHub, `npm install github:umairinam76/Post-Quantum-Security` tracks the default branch. Keep the npm lockfile.
 
 ## Sign your first policy
 
