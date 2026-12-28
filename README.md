@@ -18,11 +18,7 @@ npx pqstamp@0.1.0 demo
 
 The demo signs an example policy, changes the policy and checks both versions. Its disposable keys stay in memory.
 
-```text
-PASS  Signed policy accepted
-PASS  Changed policy rejected
-Ephemeral keys only. No files written.
-```
+![PQStamp accepts the signed policy that requires refund approval and rejects the edit that allows automatic refunds.](docs/pqstamp-demo.svg)
 
 ## Install in your project
 
