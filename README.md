@@ -1,94 +1,98 @@
-# Post Quantum Security — Practical Learning Roadmap
+# PQStamp · Post-quantum signatures for Node.js
 
-**Post-quantum cryptography (PQC), crypto-agility and migration readiness for software engineers.** Maintained by Umair Inam (Muhammad Umair).
+**Would your AI app notice if someone changed its agent policy after approval?** Sign the approved bytes, then verify them before your application loads them.
 
-[Use the SaaS readiness checklist](./readiness-checklist.md) to record owners, vendor evidence, compatibility tests and rollback decisions.
+[Try the CLI](#try-it) · [Node.js and TypeScript](#use-in-your-app) · [Security model](SECURITY.md) · [Post-quantum security roadmap](ROADMAP.md)
 
-## What is post-quantum security?
+PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, account, API key or telemetry. Suitable for small prompts, agent policies, configuration files and release manifests.
 
-PQC is cryptography designed to resist attacks from both classical and future quantum computers. A sufficiently capable quantum computer would threaten important public-key constructions such as RSA and elliptic-curve cryptography. PQC is not a replacement for secure authentication, authorization, endpoint protection, sound key management or application security. It is one part of a broader security strategy; no system should be described as guaranteed quantum-proof.
+## Try it
 
-## Learn the foundations first
+Use Node.js 24.8+ with ML-DSA-65 support, npm and Git. Install from this public GitHub repo. The npm registry name is not required.
 
-| Stage | Topics | Deliverable |
-| --- | --- | --- |
-| 1 | Discrete math, modular arithmetic, probability, basic linear algebra | Explain confidentiality, integrity, signatures and key exchange |
-| 2 | Symmetric encryption, AEAD, hashes, MACs, PKI, TLS, key lifecycle | Trace trust and key flow in a sandbox HTTPS application |
-| 3 | Quantum computing basics; Shor and Grover at a conceptual level; harvest-now-decrypt-later risk | Threat model distinguishing public-key exposure and long-lived sensitive data |
-| 4 | Lattice-based and hash-based cryptography; NIST PQC standards | Compare KEM versus signature use cases |
-| 5 | Vetted cryptographic libraries, test vectors, performance, interoperability and side-channel awareness | Local sandbox benchmark and negative tests |
-| 6 | Cryptographic asset inventory, vendor readiness, crypto-agility, rollout and rollback | Prioritized migration plan with system owners and evidence |
-| 7 | Secure SaaS and AI application design | Capstone readiness assessment, guarded integrations and deployment checklist |
+```sh
+npm install github:umairinam76/Post-Quantum-Security
+npx --no-install pqstamp demo
+```
 
-## Standards to study
+The demo uses an in-memory key pair and writes no files.
 
-| Standard | Algorithm | Purpose |
-| --- | --- | --- |
-| [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) | ML-KEM | Key establishment; not a standalone file encryption scheme |
-| [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | ML-DSA | Digital signatures for authenticity and integrity |
-| [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | SLH-DSA | Stateless hash-based digital signatures |
+```text
+PASS  Signed policy accepted
+PASS  Changed policy rejected
+Ephemeral keys only. No files written.
+```
 
-NIST published these initial standards in 2024. Check current guidance, errata, protocol profiles and library support before adopting them. Implementations and deployments have distinct compliance and validation requirements; using an algorithm name does not make a product certified.
+For a reproducible build, append `#<reviewed-commit-sha>` to the GitHub dependency and keep the npm lockfile. Production deployments should use a reviewed immutable version.
 
-## Practical labs (local, authorized, synthetic data)
+## Sign your first policy
 
-1. **Cryptographic inventory:** map a demo SaaS system's TLS, identity tokens, signed artifacts, encryption-at-rest keys, backups and third-party dependencies. Record algorithms, purpose, owner, provider, data-retention horizon and replacement path. Identify unknowns.
-2. **KEM and signature exercise:** use a maintained library's documented examples and published test vectors. Verify matching shared secrets, successful signature verification, rejection of tampered messages, and error handling. Never implement primitives for production from scratch or log secrets.
-3. **Benchmark:** compare supported classical/PQC choices in a controlled test environment. Record library version, algorithm parameters, hardware, key/ciphertext/signature size, p50/p95 execution time, test count and failure rates. Avoid presenting these as production measurements.
-4. **Crypto-agility:** isolate algorithm choices in an explicitly versioned policy. Test backward compatibility and failure behavior; reject unexpected algorithms and downgrade attempts. Use standardized protocol implementations instead of designing your own hybrid construction.
-5. **Migration plan:** identify long-lived confidential data, high-impact trust chains and vendor dependencies. Prioritize by risk and feasibility. Define owner, compatibility tests, staged rollout, rollback policy and verification evidence.
+In an empty project with the package installed, run these commands. The first creates the example file only if it does not exist.
 
-## Example inventory template
+```sh
+node -e "require('node:fs').writeFileSync('policy.json',JSON.stringify({refunds:'approval_required'}),{flag:'wx'})"
+npx --no-install pqstamp init
+npx --no-install pqstamp sign policy.json
+npx --no-install pqstamp verify policy.json
+```
 
-| Asset | Cryptographic purpose | Current algorithm/provider | Data lifetime | Owner | Migration status |
-| --- | --- | --- | --- | --- | --- |
-| Sandbox API | TLS key establishment | Verify actual configuration | Defined by data classification | Platform | Discover |
-| Sandbox artifact signing | Supply-chain integrity | Verify signed artifacts | Release lifetime | DevOps | Discover |
-| Demo identity provider | Token signatures | Verify provider support | Session/token lifetime | Identity | Discover |
+The CLI saves the detached signature in `policy.json.sig`. Add one space to the policy, save it and verify again. The command exits with status 1 because even whitespace changes the signed bytes.
 
-## Applying PQC readiness to AI and SaaS
+| Command | Behavior |
+| --- | --- |
+| `demo` | Self-check with disposable keys |
+| `init [directory]` | Create a new directory containing private.pem and public.pem. Defaults to ~/.pqstamp |
+| `public` | Print the default public key |
+| `sign FILE [--key private.pem]` | Create FILE.sig without overwriting a previous signature |
+| `verify FILE [--key public.pem]` | Verify FILE.sig against the trusted key |
+| `--help`, `--version` | Show usage or the installed version |
 
-- Map transport encryption across model providers, tools, APIs and vector stores, not only your own frontend.
-- Inventory document storage, backups, signing keys and customer-controlled keys; document vendor boundaries.
-- Keep model tool permissions scoped; enforce tenant isolation and approvals independently of cryptography.
-- Redact logs, audit privileged operations, use managed key lifecycle controls and test recovery.
-- Evaluate protocol compatibility and production key management before a migration; engage qualified cryptographers for high-assurance deployments.
+Exit 0 means success, 1 means signature mismatch and 2 means an input or runtime error. Treat every nonzero verification exit as a failure. The CLI accepts regular files up to 16 MiB. Re-signing requires a new filename or moving the previous signature first.
 
-## Reading and references
+## Use in your app
 
-- [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography)
-- [NIST 2024 standards announcement](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved)
-- [Open Quantum Safe project](https://openquantumsafe.org/) — research and interoperability experiments; assess production suitability separately.
-- [Post-quantum readiness for AI SaaS](https://umair-portfolio-brown-one.vercel.app/blog/post-quantum-readiness-ai-saas)
-- [Security research and scope](https://umair-portfolio-brown-one.vercel.app/research)
-- [Forward Deployed Engineer roadmap](https://github.com/umairinam76/Forward-Deployed-Engineer)
+ES modules and TypeScript can use named imports. CommonJS can use `const { verify } = require('pqstamp')`.
 
-## Readiness checklist
+```js
+import { readFileSync } from 'node:fs'
+import { verify } from 'pqstamp'
 
-- [ ] Can distinguish key establishment from encryption and signatures.
-- [ ] Can explain the risk to current public-key systems and data-retention implications.
-- [ ] Can produce an asset inventory and evidence-based migration plan.
-- [ ] Can benchmark library implementations and document limitations.
-- [ ] Can test compatibility, controlled failure, rollback and trust boundaries.
-- [ ] Understands that learning labs are not audits, compliance attestations or certifications.
+const bytes = readFileSync('policy.json')
+const signature = readFileSync('policy.json.sig')
+const trustedKey = readFileSync('/trusted/public.pem')
+if (!verify(bytes, signature, trustedKey)) throw new Error('Policy rejected')
+const policy = JSON.parse(bytes.toString('utf8'))
+// Apply application-specific schema and permission checks here.
+```
 
-This independent educational roadmap does not assert that any listed project has undergone a post-quantum security audit or is certified quantum-resistant.
+[Runnable example](example.mjs) · [Tests](test.js)
 
-## Connect with Umair Inam
+For signing in a separate trusted process:
 
-I'm a Forward Deployed AI Engineer, senior software engineer and technical founder at CodeSync Labs and ReachFlyAI. If you're building a production AI system, modernizing a SaaS product, or exploring crypto-agility, let's discuss the workflow, constraints and measurable outcome.
+```js
+import { generateKeyPair, sign, verify } from 'pqstamp'
+const { publicKey, privateKey } = generateKeyPair()
+const approved = 'Ask before issuing a refund.'
+const signature = sign(approved, privateKey)
+console.log(verify(approved, signature, publicKey)) // true
+console.log(verify('Issue every refund.', signature, publicKey)) // false
+```
 
-- [Professional portfolio](https://umair-portfolio-brown-one.vercel.app/)
-- [Book a 30-minute discussion](https://calendly.com/umairinam76/30min)
-- [Hire on Upwork](https://www.upwork.com/freelancers/~01d25155cf2184ac9c)
-- [LinkedIn](https://www.linkedin.com/in/umair-inam-b1a064158/)
-- [GitHub](https://github.com/umairinam76)
-- [CodeSync Labs](https://www.codesynclabsdev.com/)
-- [ReachFlyAI](https://reachflyai.com/)
+Data may be a UTF-8 string, Buffer or Uint8Array. Keys are PEM strings, PEM bytes or Node KeyObjects. Signatures are raw 3,309-byte values. Invalid keys throw. Never send private keys to a browser or AI model.
 
-If this guide helps, star it, share feedback through Issues, or propose improvements through a pull request.
+## Compatibility and limits
 
+A Node runtime with ML-DSA-65 is required. JavaScript is portable across supported Node platforms. Direct browser, edge and non-Node runtimes are outside this package's scope. Other languages can use the CLI exit code or an interoperable verifier. Check the actual runtime with `pqstamp demo`.
 
-## Runnable cryptographic inventory lab
+This is a developer preview. It verifies integrity and signer authenticity against a pinned key. It cannot encrypt data, ensure a policy is safe, prevent replay or secure the rest of your system. See [security guidance](SECURITY.md) before use.
 
-Run `python inventory.py --self-test`, `python inventory.py --demo`, or `python inventory.py assets.csv` (Python 3.10+). CSV columns: asset,algorithm,purpose,owner,retention_years,vendor_readiness. Vendor readiness must be supported, unsupported or unknown. This offline heuristic flags missing inventory metadata, common classical public-key dependencies and standardized PQC placeholders requiring further validation. Three synthetic checks are included. It does not scan infrastructure, implement cryptographic algorithms, validate protocols or certify quantum safety. Use authorized, non-sensitive data and review unknown/hybrid algorithms manually. See [Production AI Security Checklist](https://github.com/umairinam76/Production-AI-Security-Checklist).
+## Reproduce the checks
+
+Run `npm test` in the repository. To include the seventh test with OpenSSL 3.5+, run `PQSTAMP_OPENSSL=1 npm test` in a POSIX shell. The test verifies signatures in both directions. Development checks ran on Linux with Node 24.8.0 and 24.24.0 and OpenSSL 3.5.10.
+
+- [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) and [Node crypto](https://nodejs.org/api/crypto.html)
+- [Original learning roadmap and Python inventory lab](ROADMAP.md) · [Readiness checklist](readiness-checklist.md)
+
+Built by [Umair Inam](https://github.com/umairinam76) · [Post-quantum migration readiness](https://umair-portfolio-brown-one.vercel.app/post-quantum-security?utm_source=github&utm_medium=referral&utm_campaign=pqstamp) · [Engineering consultation](https://calendly.com/umairinam76/30min)
+
+[MIT](LICENSE) for PQStamp. The existing learning materials and Python inventory are separate.
