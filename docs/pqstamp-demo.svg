@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" role="img" aria-labelledby="title desc">
+<title id="title">PQStamp checks the policy your agent loads</title>
+<desc id="desc">Using the same signature and public key, the approved refund policy passes and an edit allowing automatic refunds fails.</desc>
+<style>text{font-family:'DejaVu Sans',sans-serif;fill:#e9f1ff} .mono{font-family:'DejaVu Sans Mono',monospace}.sub{fill:#9eb3cd;font-size:18px}.lbl{font-weight:700;font-size:16px;letter-spacing:1.3px}.yes{fill:#72ebc1}.no{fill:#ffab99}</style>
+<rect width="960" height="312" rx="21" fill="#101926"/>
+<path stroke="#26364b" d="M30 81H930M30 235H930"/>
+<g transform="translate(32 23)" fill="none" stroke="#72ebc1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 0L34 6V17Q34 28 18 36Q2 28 2 17V6Z"/><path d="M10 17L16 23L26 12"/></g>
+<text x="80" y="52" font-size="30" font-weight="700">PQStamp</text>
+<text x="924" y="49" class="mono sub" text-anchor="end">policy.json  /  ML-DSA-65</text>
+<g class="mono" font-size="25"><text class="mono" x="35" y="137">{"refunds":<tspan class="yes">"approval_required"</tspan>}</text><text class="mono" x="35" y="203">{"refunds":<tspan class="no">"automatic"</tspan>}</text></g>
+<rect x="721" y="104" width="204" height="46" rx="9" fill="#163937"/><rect x="721" y="170" width="204" height="46" rx="9" fill="#40292c"/>
+<g text-anchor="middle"><text class="lbl yes" x="823" y="133">VERIFIED</text><text class="lbl no" x="823" y="199">REJECTED</text></g>
+<text x="35" y="283" font-size="23" class="mono"><tspan class="yes">$</tspan><tspan x="62">npx pqstamp@0.1.0 demo</tspan></text><text x="925" y="282" class="sub" text-anchor="end">Same signature. Same trusted key.</text>
+</svg>
