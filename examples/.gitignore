@@ -1,0 +1,6 @@
+node_modules/
+.next/
+policy.json
+policy.json.sig
+*.pem
+.env*

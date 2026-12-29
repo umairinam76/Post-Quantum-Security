@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQStamp — Post-quantum signatures for AI policies in Node.js</title>
+<meta name="description" content="Try an ML-DSA-65 signature check on an AI refund policy. Install PQStamp for Node.js and try examples for OpenAI, LangChain, Express and Next.js.">
+<link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/">
+<meta property="og:title" content="Would your AI agent notice an edited policy?">
+<meta property="og:description" content="Change one line. Check the original signature in your browser with PQStamp's interactive demo.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/">
+<meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"PQStamp","description":"Node.js CLI and API for ML-DSA-65 file signatures.","programmingLanguage":"JavaScript","codeRepository":"https://github.com/umairinam76/Post-Quantum-Security","runtimePlatform":"Node.js 24.8+ with ML-DSA-65","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Umair Inam","url":"https://umair-portfolio-brown-one.vercel.app/post-quantum-security"},"url":"https://umairinam76.github.io/Post-Quantum-Security/"}</script>
+<script src="check.js" defer></script></head>
+<body>
+<header><div class="wrap nav"><a href="./" class="brand"><img alt="" src="mark.svg" width="35" height="35">PQStamp</a><nav><a href="#examples">Examples</a><a href="https://www.npmjs.com/package/pqstamp">npm</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro"><div class="eyebrow"><i></i> NODE.JS &nbsp; / &nbsp; ML-DSA-65</div>
+<h1>Who approved<br>that <em>refund?</em></h1>
+<p>Change the refund rule, then check its signature. PQStamp helps your Node.js app spot an edited policy before an AI agent loads it.</p>
+<div class="cmd"><code><b>$</b> npx pqstamp@0.1.0 demo</code><button type="button" data-copy="npx pqstamp@0.1.0 demo">Copy</button></div>
+<small>Node.js 24.8+ with ML-DSA support · MIT · No runtime dependencies</small>
+</div>
+<div id="lab" aria-label="Interactive signature check">
+<div class="panelhead"><span><strong>Policy lab</strong> <span class="flag">LOCAL</span></span><button id="reset">Reset</button></div>
+<div class="file"><label for="input">policy.json</label><span id="size"></span></div>
+<textarea id="input" spellcheck="false" maxlength="2048" autocapitalize="off" autocomplete="off" aria-label="Sample policy JSON">{"refunds":"approval_required"}</textarea>
+<div class="row"><button id="edit" disabled>Change to automatic</button><button id="verify" disabled>Verify signature →</button></div>
+<div id="verdict" role="status" aria-live="polite"><span class="seal" aria-hidden="true">…</span><div><strong id="status">Waiting for verifier</strong><div id="why">JavaScript is required to run this demo.</div></div></div>
+<div class="caption">Same public key and signature for every check. Use sample text only. Edits stay in this tab.</div>
+</div>
+</section>
+<section id="examples"><div class="eyebrow">01 &nbsp; / &nbsp; INTEGRATIONS</div><h2>Check permissions before a tool runs.</h2>
+<p>Explore four tested examples. The tests use synthetic data and a mocked OpenAI request, so you can run them without an API key.</p>
+<div class="cards">
+<a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/openai.mjs"><strong>OpenAI</strong>Check before sending a request and again before dispatch.</a>
+<a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/langchain.mjs"><strong>LangChain</strong>Recheck the policy when the agent invokes a tool.</a>
+<a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/express.mjs"><strong>Express</strong>Return HTTP 403 if verification fails.</a>
+<a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/app/api/policy/route.js"><strong>Next.js</strong>Verify in a server route using the Node.js runtime.</a>
+</div>
+<a class="dk" href="https://github.com/umairinam76/Post-Quantum-Security/tree/main/examples">Run all five tests</a></section>
+<section class="info"><div><div class="eyebrow">02 &nbsp; / &nbsp; INSTALL</div><h2>Sign once.<br>Verify before use.</h2><div class="cmd"><code><b>$</b> npm install pqstamp</code><button data-copy="npm install pqstamp">Copy</button></div><p><a href="https://github.com/umairinam76/Post-Quantum-Security#sign-your-first-policy">Read the signing guide</a></p></div>
+<div class="faq">
+<details open><summary>Is this a real post-quantum signature?</summary><p>Yes. PQStamp signed the original UTF-8 bytes with ML-DSA-65 in Node.js. This page bundles a public test key and signature and uses @noble/post-quantum to verify your edits locally. It contains no private key. PQStamp itself runs in Node.js.</p></details>
+<details><summary>What should I trust in production?</summary><p>Pin the public key separately from the policy bundle. Keep the signing key out of the agent. Verify and parse the very same bytes, then enforce user permissions, schema checks and a version policy. A signature cannot judge the contents, prevent prompt injection, encrypt the file or block rollback on its own.</p></details>
+<details><summary>How fast is verification?</summary><p>In one Linux x64 run on Node.js 24.24, the median was 0.238 ms for 1 KiB using a cached public KeyObject. Results vary by machine and workload. <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/BENCHMARK.md">Reproduce the benchmark</a></p></details>
+<details><summary>Is PQStamp audited?</summary><p>This is a developer preview with no independent audit. <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/REVIEW.md">Review the checklist</a></p></details>
+</div></section>
+</main>
+<footer class="wrap"><span>Built by <a href="https://umair-portfolio-brown-one.vercel.app/post-quantum-security?utm_source=pqstamp&amp;utm_medium=referral&amp;utm_campaign=pqstamp">Umair Inam</a></span><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/new">Suggest an example</a><a href="licenses.txt">Browser licenses</a></footer>
+</body></html>

@@ -1,0 +1,1 @@
+{"name":"pqstamp-static-demo","private":true,"type":"module","dependencies":{"@noble/post-quantum":"0.8.1","esbuild":"0.28.2","pqstamp":"0.1.0"}}
