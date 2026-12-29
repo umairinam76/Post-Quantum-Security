@@ -2,13 +2,15 @@
 
 **Would your AI app notice if someone changed its agent policy after approval?** Sign the approved bytes, then verify them before your application loads them.
 
-[Try the CLI](#try-it) · [Node.js and TypeScript](#use-in-your-app) · [Security model](SECURITY.md) · [Post-quantum security roadmap](ROADMAP.md)
+[Try the browser demo](https://umairinam76.github.io/Post-Quantum-Security/) · [Try the CLI](#try-it) · [Node.js and TypeScript](#use-in-your-app) · [Security model](SECURITY.md) · [Post-quantum security roadmap](ROADMAP.md)
 
 PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, account, API key or telemetry. Suitable for small prompts, agent policies, configuration files and release manifests.
 
 [Read the Node.js walkthrough on DEV](https://dev.to/umairinam/would-your-ai-agent-notice-an-edited-policy-verify-files-with-ml-dsa-in-nodejs-2j1l) · [Check the latest platform tests](https://github.com/umairinam76/Post-Quantum-Security/actions/workflows/test.yml)
 
 ## Try it
+
+**[Open the interactive policy lab](https://umairinam76.github.io/Post-Quantum-Security/)** to change one refund rule and verify the original signature without an install. PQStamp signed the sample in Node.js. A separate browser verifier checks your edits locally.
 
 On Node.js 24.8+ with ML-DSA-65 support, try it in a terminal with npm. No project setup required.
 
@@ -94,6 +96,14 @@ node --test agent-tools.test.mjs
 ```
 
 The first test permits order lookup. The second catches an edit that adds a refund tool to the policy. The third denies a refund even when the signature is valid, because the approved policy only permits lookups. No agent, account or live API is needed.
+
+## Framework examples and measurements
+
+Run five [integration tests](examples/README.md) with Node.js. No API keys or live model calls are required.
+
+- [OpenAI Responses](examples/openai.mjs) and [LangChain tools](examples/langchain.mjs) check a tool policy again at dispatch.
+- [Express](examples/express.mjs) and [Next.js](examples/app/api/policy/route.js) return HTTP 403 if the policy fails verification.
+- [Performance measurements and reproducible benchmark](examples/BENCHMARK.md) · [Independent review checklist](examples/REVIEW.md)
 
 ## Compatibility and limits
 
