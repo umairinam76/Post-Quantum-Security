@@ -2,7 +2,7 @@ name: PQStamp compatibility
 on:
   push:
     branches: [main]
-    paths: ["*.js", "*.mjs", "package.json", ".github/workflows/test.yml"]
+    paths: ["action.yml", "*.js", "*.mjs", "package.json", ".github/workflows/test.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +26,12 @@ jobs:
       - run: npm test
       - run: npm pack --dry-run
       - run: node cli.js demo
+      - name: Inventory the checked-out project
+        id: inventory
+        uses: ./
+        with:
+          directory: .
+      - name: Verify the action produced usable JSON
+        env:
+          INVENTORY: ${{ steps.inventory.outputs.report }}
+        run: node -e "if (!JSON.parse(process.env.INVENTORY).findings.some(x => x.item === 'ML-DSA')) process.exit(1)"

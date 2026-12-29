@@ -1,7 +1,7 @@
 {
   "name": "pqstamp",
-  "version": "0.1.0",
-  "description": "Post-quantum signatures for AI prompts, agent policies and application files. ML-DSA-65 CLI and Node.js API.",
+  "version": "0.2.0",
+  "description": "ML-DSA-65 signatures for AI policies and application files, plus an offline post-quantum migration inventory for Node.js projects.",
   "keywords": [
     "post-quantum",
     "ml-dsa",
@@ -10,7 +10,9 @@
     "digital-signature",
     "ai-security",
     "file-signing",
-    "cli"
+    "cli",
+    "crypto-agility",
+    "cryptographic-inventory"
   ],
   "author": "Umair Inam (https://github.com/umairinam76)",
   "license": "MIT",
@@ -18,7 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/umairinam76/Post-Quantum-Security.git"
   },
-  "homepage": "https://github.com/umairinam76/Post-Quantum-Security#readme",
+  "homepage": "https://umairinam76.github.io/Post-Quantum-Security/",
   "bugs": "https://github.com/umairinam76/Post-Quantum-Security/issues",
   "type": "commonjs",
   "main": "./index.js",
@@ -31,13 +33,15 @@
     "index.js",
     "index.d.ts",
     "example.mjs",
-    "SECURITY.md"
+    "SECURITY.md",
+    "audit.js",
+    "AUDIT.md"
   ],
   "engines": {
     "node": ">=24.8.0"
   },
   "scripts": {
-    "test": "node --test test.js"
+    "test": "node --test test.js audit.test.js"
   },
   "publishConfig": {
     "access": "public"
@@ -46,6 +50,11 @@
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
+    }
+  },
+  "pqstamp": {
+    "signing": {
+      "algorithm": "ML-DSA-65"
     }
   }
 }

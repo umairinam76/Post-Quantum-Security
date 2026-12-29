@@ -11,3 +11,7 @@ PQStamp 0.1 is an unaudited developer tool for signing small artifacts. It deleg
 - Keep Node and its crypto provider updated. Lack of runtime support is an error. No fallback to other algorithms is provided. There is no certification, independent audit or guarantee of security.
 
 Report sensitive issues privately through the maintainer's [contact page](https://umair-portfolio-brown-one.vercel.app/). Omit real keys, customer files and personal data.
+
+## Local migration inventory
+
+The audit command and GitHub Action are intended for a stable local checkout. The local inventory is a limited planning aid, not a vulnerability assessment. They read only the fixed JSON inputs in [AUDIT.md](AUDIT.md) and emit only static labels, counts, and filenames. Never send a private repository, secrets or a production report with a public bug report. The action's job summary is visible to readers of the workflow run.

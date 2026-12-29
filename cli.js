@@ -6,6 +6,8 @@ const os = require('node:os')
 const {generateKeyPair, sign, verify} = require('./index.js')
 const home = path.join(os.homedir(), '.pqstamp')
 const usage = `PQStamp · ML-DSA-65 file signatures
+  pqstamp audit [directory] [--json] [--fail-on-review]
+                                            Inventory local Node.js metadata
   pqstamp demo                              Try a valid and a changed prompt
   pqstamp init [directory]                  Create a new key directory
   pqstamp sign FILE [--key PRIVATE.pem]     Write FILE.sig once
@@ -34,6 +36,27 @@ function read(file, max) {
 function run([command, ...args]) {
   if (!command || ['help','--help','-h'].includes(command)) return console.log(usage)
   if (command === '--version' && !args.length) return console.log(require('./package.json').version)
+  if (command === 'audit') {
+    if (args.length === 1 && ['-h','--help'].includes(args[0])) {
+      console.log('pqstamp audit [directory] [--json] [--fail-on-review]\nReads package.json, npm lockfiles and selected JSON config fields. No network or writes.\nExit 0: report produced. 1: review requested in strict mode. 2: input error.')
+      return
+    }
+    const flags = new Set()
+    let target
+    for (const arg of args) {
+      if (arg === '--json' || arg === '--fail-on-review') {
+        if (flags.has(arg)) throw Error('Duplicate audit option')
+        flags.add(arg)
+      } else if (!arg || arg.startsWith('-') || target !== undefined) {
+        throw Error('Usage: pqstamp audit [directory] [--json] [--fail-on-review]')
+      } else target = arg
+    }
+    const {audit,format} = require('./audit.js')
+    const report = audit(target)
+    console.log(flags.has('--json') ? JSON.stringify(report,null,2) : format(report))
+    if (flags.has('--fail-on-review') && (report.reviewCount || report.warnings.length)) process.exitCode = 1
+    return
+  }
   if (command === 'demo' && !args.length) {
     const {publicKey, privateKey} = generateKeyPair()
     const policy = '{"refunds":"approval_required"}'
@@ -75,7 +98,8 @@ function run([command, ...args]) {
 }
 try { run(process.argv.slice(2)) }
 catch (error) {
-  const hint = error.code === 'EEXIST' ? 'Already exists. Refusing to overwrite.' :
+  const hint = process.argv[2] === 'audit' && error.code ? 'Cannot read the requested project directory.' :
+    error.code === 'EEXIST' ? 'Already exists. Refusing to overwrite.' :
     error.code === 'ENOENT' ? 'File missing. Check the path or run pqstamp init to create signing keys.' :
     error.message
   console.error('pqstamp: '+hint)

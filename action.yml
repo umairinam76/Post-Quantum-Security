@@ -1,0 +1,25 @@
+name: PQStamp migration inventory
+description: Review local Node.js cryptography declarations and dependencies without installing the target project
+author: Umair Inam
+branding:
+  icon: clipboard
+  color: green
+inputs:
+  directory:
+    description: Project directory relative to the checked-out workspace
+    required: false
+    default: '.'
+  fail-on-review:
+    description: Fail if the inventory contains review items or coverage warnings
+    required: false
+    default: 'false'
+outputs:
+  review-count:
+    description: Count of items for migration planning, confirmation or validation
+  warning-count:
+    description: Count of coverage warnings
+  report:
+    description: Single-line JSON inventory with fixed labels only
+runs:
+  using: node24
+  main: action.js
