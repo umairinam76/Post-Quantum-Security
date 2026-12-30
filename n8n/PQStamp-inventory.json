@@ -1,0 +1,75 @@
+{
+  "name": "PQStamp - summarize a Node.js migration inventory",
+  "nodes": [
+    {
+      "name": "Run sample",
+      "id": "71463567-3a5c-41ca-a8ae-511b7f6ae7d3",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Sample PQStamp report",
+      "id": "05db47a9-a939-4559-933b-b0ba0900a44e",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{\n  \"schemaVersion\": 1,\n  \"inputs\": [\n    \"package.json\",\n    \"package-lock.json\"\n  ],\n  \"findings\": [\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"dependencies\",\n      \"item\": \"@noble/post-quantum\",\n      \"usage\": \"Post-quantum primitives\"\n    },\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"dependencies\",\n      \"item\": \"pqstamp\",\n      \"usage\": \"File signature verification\"\n    },\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"package-lock.json (lock only)\",\n      \"item\": \"@noble/curves\",\n      \"usage\": \"Curve operations\"\n    }\n  ],\n  \"reviewCount\": 3,\n  \"nextSteps\": [\n    {\n      \"priority\": \"confirm\",\n      \"action\": \"Confirm where this dependency or setting is used and which operations it enables.\"\n    }\n  ],\n  \"warnings\": [],\n  \"limits\": \"Partial inventory only. No code execution, network checks, safety score or certification.\"\n}}];"
+      }
+    },
+    {
+      "name": "Summarize for review",
+      "id": "90690043-11d1-44c7-a7b7-0fd00b011962",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(({json:r},i)=>{\n  const invalid=()=>{throw new Error(\"Expected PQStamp audit --json (schema 1). Check the report before importing.\")};\n  if(!r || r.schemaVersion!==1 || !Array.isArray(r.inputs) || !Array.isArray(r.findings) || !Array.isArray(r.warnings)) invalid();\n  const counts={plan:0,confirm:0,validate:0,record:0};\n  for(const row of r.findings){\n    if(!row || typeof row.priority!==\"string\" || !Object.hasOwn(counts,row.priority)) invalid();\n    counts[row.priority]++;\n  }\n  const reviewCount=counts.plan+counts.confirm+counts.validate;\n  if(reviewCount!==r.reviewCount) invalid();\n  const coverageMissing=r.inputs.length===0;\n  const warningCount=r.warnings.length;\n  const needsReview=coverageMissing || warningCount>0 || reviewCount>0;\n  return {json:{...counts,reviewCount,warningCount,coverageMissing,needsReview},pairedItem:{item:i}};\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample PQStamp report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample PQStamp report": {
+      "main": [
+        [
+          {
+            "node": "Summarize for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

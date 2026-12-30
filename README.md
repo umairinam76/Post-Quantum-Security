@@ -15,7 +15,7 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 On Node.js 24.8+ with ML-DSA-65 support, try it in a terminal with npm. No project setup required.
 
 ```sh
-npx pqstamp@0.1.0 demo
+npx pqstamp@0.2.0 demo
 ```
 
 The demo signs an example policy, changes the policy and checks both versions. Its disposable keys stay in memory.
@@ -24,13 +24,26 @@ The demo signs an example policy, changes the policy and checks both versions. I
 
 ## Install in your project
 
-[View the package on npm](https://www.npmjs.com/package/pqstamp) · [Read the v0.1.0 release notes](https://github.com/umairinam76/Post-Quantum-Security/releases/tag/v0.1.0)
+[View the package on npm](https://www.npmjs.com/package/pqstamp) · [Read the v0.2.0 release notes](https://github.com/umairinam76/Post-Quantum-Security/releases/tag/v0.2.0)
 
 ```sh
 npm install pqstamp
 ```
 
-For reproducible builds, run `npm install --save-exact pqstamp@0.1.0` and keep your lockfile. You can also [review the source for this release](https://github.com/umairinam76/Post-Quantum-Security/tree/fd446784bf9fd8680c71e66ddd45969ea2cfc766).
+For reproducible builds, run `npm install --save-exact pqstamp@0.2.0` and keep your lockfile. You can also [review the source for this release](https://github.com/umairinam76/Post-Quantum-Security/tree/v0.2.0).
+
+## Inventory a Node.js project
+
+Run this in a project you maintain to see recognized dependencies and declared algorithms that may need review for a post-quantum migration.
+
+```sh
+npx pqstamp@0.2.0 audit
+npx pqstamp@0.2.0 audit ./services/orders --json
+```
+
+After installation the inventory works offline. It reads selected JSON metadata in one directory and never executes project code. A dependency in a lockfile may be unused. A blank report cannot establish security or migration readiness. Use `--fail-on-review` to exit with status 1 when review items or coverage warnings remain.
+
+[Coverage and sample configuration](https://github.com/umairinam76/Post-Quantum-Security/blob/main/AUDIT.md) · [GitHub Action setup](https://github.com/umairinam76/Post-Quantum-Security/blob/main/ACTION.md) · [n8n workflow](https://github.com/umairinam76/Post-Quantum-Security/tree/main/n8n)
 
 ## Sign your first policy
 
@@ -47,6 +60,7 @@ The CLI saves the detached signature in `policy.json.sig`. Add one space to the 
 
 | Command | Behavior |
 | --- | --- |
+| `audit [directory] [--json] [--fail-on-review]` | Report selected project metadata for migration planning |
 | `demo` | Self-check with disposable keys |
 | `init [directory]` | Create a new directory containing private.pem and public.pem. Defaults to ~/.pqstamp |
 | `public` | Print the default public key |
@@ -54,7 +68,7 @@ The CLI saves the detached signature in `policy.json.sig`. Add one space to the 
 | `verify FILE [--key public.pem]` | Verify FILE.sig against the trusted key |
 | `--help`, `--version` | Show usage or the installed version |
 
-Exit 0 means success, 1 means signature mismatch and 2 means an input or runtime error. Treat every nonzero verification exit as a failure. The CLI accepts regular files up to 16 MiB. Re-signing requires a new filename or moving the previous signature first.
+For signature verification, exit 0 means success, 1 means signature mismatch and 2 means an input or runtime error. Treat every nonzero verification exit as a failure. The CLI accepts regular files up to 16 MiB. Re-signing requires a new filename or moving the previous signature first.
 
 ## Use in your app
 
