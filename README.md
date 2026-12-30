@@ -14,6 +14,8 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 
 For cross-language services, the [Python SDK preview](python/) signs and verifies the same bytes using the cryptography library. See the [standalone Action](https://github.com/umairinam76/pqstamp-action) to inventory dependencies in CI.
 
+[ReachFlyAI local staging case study](https://umairinam76.github.io/Post-Quantum-Security/reachflyai/) · Ten synthetic tests covering signed routing policies and fallback behavior.
+
 ## Try it
 
 **[Open the interactive policy lab](https://umairinam76.github.io/Post-Quantum-Security/)** to change one refund rule and verify the original signature without an install. PQStamp signed the sample in Node.js. A separate browser verifier checks your edits locally.

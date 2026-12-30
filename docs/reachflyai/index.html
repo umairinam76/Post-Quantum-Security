@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing signed voice routing policies at ReachFlyAI | PQStamp</title>
+<meta name="description" content="Ten local staging tests with PQStamp and ReachFlyAI’s voice router show where a file signature helps and when a separate fallback check matters.">
+<link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/reachflyai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Would a signed voice policy still route a call to the wrong region?">
+<meta property="og:description" content="A local staging test with synthetic data, an existing voice router and a missing regional endpoint.">
+<meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/reachflyai/">
+<meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Testing signed voice routing policies at ReachFlyAI","url":"https://umairinam76.github.io/Post-Quantum-Security/reachflyai/","datePublished":"2026-12-30","author":{"@type":"Person","name":"Umair Inam","url":"https://umair-portfolio-brown-one.vercel.app/"},"about":["AI voice routing","PQStamp","ML-DSA-65"]}</script>
+</head><body>
+<header><div class="wrap nav"><a class="brand" href="../"><img width="35" height="35" alt="" src="../mark.svg">PQStamp</a><nav><a href="../#examples">Guides</a><a class="outline" href="../#lab">Try the demo</a></nav></div></header>
+<main class="wrap guide">
+<div class="eyebrow"><i></i> REACHFLYAI &nbsp; / &nbsp; LOCAL STAGING</div>
+<h1>What if the approved voice route is unavailable?</h1>
+<p class="lead">A policy can pass signature verification and still lead to a different region when an endpoint is missing. I tested that failure mode with ReachFlyAI’s voice router.</p>
+<p>By <a href="https://umair-portfolio-brown-one.vercel.app/">Umair Inam</a> · December 30, 2026</p>
+<div class="expected"><strong>10 tests passed in local staging</strong><p>One approved route, eight policies rejected before routing and one fallback blocked after routing. All inputs were synthetic. No calls were placed and no production behavior changed.</p></div>
+<h2>What I tested</h2>
+<p>I wrapped the existing region selector in a separate staging module. The harness signed a small JSON policy with a disposable ML-DSA-65 key using PQStamp 0.2.0 on Node.js 24.24.0. It used placeholder addresses and kept keys in memory.</p>
+<p>I chose a strict rule for this experiment. If a policy names a region, only that region may be returned. A service that prioritizes call availability might choose a different fallback rule.</p>
+<h2>Before routing</h2>
+<p>The wrapper verified a snapshot of the input, parsed those same bytes and checked the audience, revision and permitted region. A counter recorded whether the selector ran.</p>
+<ul>
+<li><strong>Four signature checks.</strong> Changing the region, appending a space, using another signer and omitting the signature each stopped the request before routing.</li>
+<li><strong>Four application checks.</strong> Correctly signed policies with the wrong audience, a stale revision, an unlisted region or an unexpected field also stopped before routing.</li>
+</ul>
+<h2>After routing</h2>
+<p>The approved policy selected its requested region exactly once. Then I kept the file and signature unchanged and removed one synthetic endpoint. The selector chose a fallback. The wrapper compared the result with the signed policy and rejected the mismatch.</p>
+<p>Here is the decision in pseudocode. The full harness also validates the schema and checks configuration state.</p>
+<pre tabindex="0" aria-label="Illustrative decision logic"><code>verify the policy bytes with a pinned public key
+validate the policy fields and revision
+resolve the requested region
+if the selected region differs or fallback was used
+    stop before connecting
+otherwise return the approved region</code></pre>
+<h2>What the result means</h2>
+<p>The signature covered the policy bytes. The endpoint configuration remained outside that signature. Checking the selected route separately caught a configuration change that a signature alone could never detect.</p>
+<p>I maintain both ReachFlyAI and PQStamp. These are first-party results from an isolated local harness. The tests did not measure production latency, live carrier behavior or regulatory compliance. A real rollout would also need separate key custody, policy freshness controls, endpoint validation and a documented fallback policy.</p>
+<p><a href="../#lab">Try a policy edit in your browser</a> or <a href="https://github.com/umairinam76/Post-Quantum-Security/issues/1">share your own test results</a>.</p>
+<div class="guide-links"><a href="../openai/">OpenAI</a><a href="../langchain/">LangChain</a><a href="../express/">Express</a><a href="../nextjs/">Next.js</a></div>
+</main><footer class="wrap"><a href="../">PQStamp home</a><a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md">Security model</a></footer></body></html>
