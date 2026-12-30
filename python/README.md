@@ -2,6 +2,14 @@
 
 Sign exact bytes in Python and verify them in Node.js, or reverse the direction. This preview uses the cryptography library's ML-DSA-65 support. It supports raw detached signatures, PKCS#8 private PEM and SPKI public PEM. It has no network calls or key storage. The Node inventory command is separate.
 
+## Install the Python SDK
+
+Use a fresh Python 3.10+ virtual environment. The Python package has its own release version, independent of the Node.js package.
+
+```sh
+python -m pip install pqstamp==0.1.0
+```
+
 ## Install from a checkout
 
 Use Python 3.10+ and a cryptography 50+ installation with ML-DSA support. From the root of a reviewed checkout, use a fresh virtual environment.
@@ -10,7 +18,7 @@ Use Python 3.10+ and a cryptography 50+ installation with ML-DSA support. From t
 python -m pip install ./python
 ```
 
-This is a GitHub preview. No PyPI package is distributed by this project.
+This is a developer preview without an independent security audit.
 
 ## Try it
 
@@ -41,4 +49,4 @@ if not verify(data, sig, trusted):
 
 Use small, bounded local files. Text input is encoded as UTF-8 with no normalization. Signature mismatches return False. Invalid keys raise errors. No encryption, revocation or application-level authorization is provided.
 
-For the cross-runtime suite, install the package, then from the repository root run `python -m unittest discover -s python/tests -v` with Node.js 24.8+ and ML-DSA-65 support. See [the security model](../SECURITY.md). Independent review is welcome.
+For the cross-runtime suite, install the package, then from the repository root run `python -m unittest discover -s python/tests -v` with Node.js 24.8+ and ML-DSA-65 support. See [the security model](https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md). Independent review is welcome.

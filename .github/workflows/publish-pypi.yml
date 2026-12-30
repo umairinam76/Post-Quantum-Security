@@ -1,0 +1,71 @@
+name: Publish PQStamp to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version in python/pyproject.toml
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: pqstamp-pypi
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'umairinam76/Post-Quantum-Security' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Verify project name and requested version
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, tomllib
+          package = tomllib.loads(pathlib.Path("python/pyproject.toml").read_text())["project"]
+          if package["name"] != "pqstamp" or package["version"] != os.environ["EXPECTED_VERSION"]:
+              raise SystemExit("Unexpected project name or version")
+          PY
+      - name: Build source and wheel, validate metadata and test installed wheel
+        run: |
+          python -m pip install build==1.6.1 twine==7.0.0
+          python -m build --outdir dist python
+          python -m twine check --strict dist/*
+          python -m venv .testenv
+          .testenv/bin/python -m pip install dist/*.whl
+          .testenv/bin/python -m pip check
+          .testenv/bin/python -m unittest discover -s python/tests -v
+          sha256sum dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: python-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: pypi
+      url: https://pypi.org/project/pqstamp/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
