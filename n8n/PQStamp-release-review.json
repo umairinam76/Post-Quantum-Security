@@ -1,0 +1,368 @@
+{
+  "name": "Compare PQStamp Node.js release inventories and export a CSV review queue",
+  "nodes": [
+    {
+      "name": "Start here",
+      "id": "38335128-0eea-4de2-b712-6f40220e46e0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -90,
+        -350
+      ],
+      "parameters": {
+        "width": 490,
+        "height": 590,
+        "color": 4,
+        "content": "## 1. Compare two release inventories\n\n**Try it** · Execute the workflow, leave both sample reports in place and submit. Expect four CSV rows including two additions and one removal to confirm.\n\n**Your data** · Run `npx pqstamp@0.2.0 audit . --json` in each trusted checkout. Paste the reports in release order. Keep this form private. Never paste source files, secrets or keys.\n\nUse test mode until access and retention are configured."
+      }
+    },
+    {
+      "name": "Report checks",
+      "id": "32e20dc8-0321-43e7-90ec-4b2865340f6b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        435,
+        -260
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 500,
+        "color": 5,
+        "content": "## 2. Check coverage\n\nSchema v1 only. Each report allows 100,000 characters and 500 findings. Unrecognized labels or inconsistent counts go to the correction page.\n\nDuplicate source and component pairs count once. Conflicting priorities stop the run."
+      }
+    },
+    {
+      "name": "Triage rules",
+      "id": "1c1398f4-7547-4bce-b22a-ba5400f7af03",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        890,
+        -360
+      ],
+      "parameters": {
+        "width": 680,
+        "height": 540,
+        "color": 6,
+        "content": "## 3. Compare and assign\n\nMatch on source and component. Include open items carried over from the last release. A missing file or either report containing warnings blocks removal decisions.\n\nEdit the team names and calendar-day targets in **Assign review owners and compare releases**. These are sample targets. A zero means review today. No tickets are sent."
+      }
+    },
+    {
+      "name": "Export guidance",
+      "id": "ed1bb0ac-5e18-4c15-986f-1e885d541d5f",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1610,
+        -360
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 540,
+        "color": 4,
+        "content": "## 4. Download a review queue\n\nRows are ordered by review window then owner. Use the component and source to reconcile tasks with the release diff.\n\nScoped npm names use a literal npm prefix. Only fixed labels and counts enter the CSV. Keep reports and exported files in your approved workspace."
+      }
+    },
+    {
+      "name": "Invalid report handling",
+      "id": "ba794a3d-93b5-4bdd-b8d2-937da8f412e9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        285
+      ],
+      "parameters": {
+        "width": 545,
+        "height": 360,
+        "color": 3,
+        "content": "## Fix an invalid pair\n\nRegenerate both reports from the same project. Include the entire JSON output and remove Markdown fences. Invalid pairs produce no file."
+      }
+    },
+    {
+      "name": "Submit two release reports",
+      "id": "78184087-62e5-4ad4-a9b0-5dc2a3201216",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Compare Node.js releases",
+        "formDescription": "Use the examples or paste two PQStamp v1 inventories. Use trusted reports only. Submit to download the CSV review queue.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Baseline",
+              "fieldName": "Baseline",
+              "fieldType": "textarea",
+              "defaultValue": "{\"schemaVersion\":1,\"inputs\":[\"package.json\",\"package-lock.json\",\"crypto.json\"],\"findings\":[{\"source\":\"dependencies\",\"item\":\"jose\",\"usage\":\"JOSE and token handling\",\"priority\":\"confirm\"},{\"source\":\"dependencies\",\"item\":\"jsonwebtoken\",\"usage\":\"JWT handling\",\"priority\":\"confirm\"}],\"reviewCount\":2,\"warnings\":[]}",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Current",
+              "fieldName": "Current",
+              "fieldType": "textarea",
+              "defaultValue": "{\"schemaVersion\":1,\"inputs\":[\"package.json\",\"package-lock.json\",\"crypto.json\"],\"findings\":[{\"source\":\"dependencies\",\"item\":\"jose\",\"usage\":\"JOSE and token handling\",\"priority\":\"confirm\"},{\"source\":\"crypto.json\",\"item\":\"ML-DSA\",\"usage\":\"Declared algorithm family\",\"priority\":\"validate\"},{\"source\":\"dependencies\",\"item\":\"pqstamp\",\"usage\":\"File signature verification\",\"priority\":\"confirm\"}],\"reviewCount\":3,\"warnings\":[]}",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "63a2a5fa-18eb-4548-a5e3-b5270083bd71"
+    },
+    {
+      "name": "Validate and deduplicate inventories",
+      "id": "4f626d7b-444c-40e1-af19-4096ba66f316",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        235,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Only forward fixed labels. Never send the raw form payload into a spreadsheet.\nconst input = $input.first().json;\nconst files = ['package.json','package-lock.json','npm-shrinkwrap.json','crypto.json','config.json','pqstamp.json'];\nconst scopes = ['dependencies','devDependencies','peerDependencies','optionalDependencies','package.json#pqstamp'];\nconst packages = ['jose','jsonwebtoken','@auth/core','openid-client','node-forge','@peculiar/x509','ssh2','openpgp','tweetnacl','libsodium-wrappers','@noble/curves','@aws-sdk/client-kms','@azure/keyvault-keys','@google-cloud/kms','@noble/post-quantum','pqstamp'];\nconst families = ['RSA','ECDSA','EdDSA','Key agreement','ML-DSA','ML-KEM','SLH-DSA','Hybrid group','Symmetric or MAC','Unclassified setting'];\nfunction read(raw) {\n  if (typeof raw !== 'string' || raw.length > 100000) throw Error();\n  const r = JSON.parse(raw);\n  if (r.schemaVersion !== 1 || !Array.isArray(r.inputs) || !r.inputs.length || !r.inputs.every(f=>files.includes(f)) ||\n      new Set(r.inputs).size !== r.inputs.length || !Array.isArray(r.findings) || r.findings.length>500 ||\n      !Array.isArray(r.warnings) || !r.warnings.every(w=>typeof w==='string')) throw Error();\n  const index = new Map();\n  let count=0;\n  for (const {source,item,priority,usage} of r.findings) {\n    const origin=scopes.includes(source)?'package.json':source==='npm-shrinkwrap.json (lock only)'?'npm-shrinkwrap.json':source==='package-lock.json (lock only)'?'package-lock.json':source;\n    const isPackage=scopes.slice(0,4).includes(source)||origin!==source && source!=='package.json#pqstamp';\n    if (!r.inputs.includes(origin) || (!isPackage && !['config.json','pqstamp.json','crypto.json','package.json#pqstamp'].includes(source)) ||\n        !(isPackage?packages:families).includes(item) || !['plan','confirm','validate','record'].includes(priority) ||\n        typeof usage!=='string' || !usage.trim()) throw Error();\n    if(priority!=='record') count++;\n    const id=source+'|'+item;\n    if(index.has(id) && index.get(id).priority!==priority) throw Error();\n    index.set(id,{id,source,item,priority});\n  }\n  if(count!==r.reviewCount) throw Error();\n  return {files:r.inputs,warnings:r.warnings.length,rows:Array.from(index.values()),duplicates:r.findings.length-index.size};\n}\ntry {\n  const before=read(input.Baseline), after=read(input.Current);\n  return [{json:{valid:true,before,after}}];\n} catch {\n  return [{json:{valid:false}}];\n}"
+      }
+    },
+    {
+      "name": "Both reports consistent?",
+      "id": "cff5826c-8c56-4c5d-8899-fa919b7cb9b1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        565,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c82715f0-d45b-4caf-9ef5-2a6ff2672fb6",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Assign review owners and compare releases",
+      "id": "fb2a4055-d850-4458-958c-20b089599e5b",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        945,
+        -65
+      ],
+      "parameters": {
+        "jsCode": "const {before,after}=$input.first().json;\nconst oldRows=new Map(before.rows.map(x=>[x.id,x]));\nconst newRows=new Map(after.rows.map(x=>[x.id,x]));\nconst missing=before.files.filter(f=>!after.files.includes(f));\nconst coverage=missing.length+before.warnings+after.warnings;\nconst rows=[];\nfunction queue(change, owner, days, action, x={},previous='',current='') {\n  // Prefix scoped package names to keep spreadsheet cells literal.\n  const component=x.item?.startsWith('@')?'npm:'+x.item:x.item||'inventory';\n  rows.push({days_to_review:days, owner, change, component, source:x.source||'report', previous, current, action,\n    missing_inputs:missing.length, report_warnings:before.warnings+after.warnings, duplicates_collapsed:before.duplicates+after.duplicates});\n}\nfor (const file of missing) queue('coverage_gap','Release engineering',0,'Restore this input and rerun both inventories',{item:file});\nif(before.warnings+after.warnings) queue('warnings','Release engineering',0,'Read the original warnings locally and rerun before closing anything');\nfor(const x of after.rows) {\n  const prev=oldRows.get(x.id);\n  const change=!prev?'added':prev.priority===x.priority?'carried':'priority_changed';\n  if(change==='carried' && x.priority==='record') continue;\n  const owner=x.priority==='plan'?'Security architecture':x.priority==='validate'?'Platform QA':'Service owner';\n  const action={plan:'Assign a migration planning review',validate:'Check runtime support and interoperability',confirm:'Confirm actual usage with the owning service',record:'Update the inventory record'}[x.priority];\n  queue(change,owner,{plan:1,validate:3,confirm:5,record:10}[x.priority],action,x,prev?.priority||'',x.priority);\n}\nfor (const x of before.rows) if (!newRows.has(x.id)) {\n  queue(coverage?'unknown':'verify_removal',coverage?'Release engineering':'Service owner',coverage?0:2,\n    coverage?'Resolve coverage before interpreting absence':'Confirm removal or a scope change against the release diff',x,x.priority);\n}\nif(!rows.length)queue('no_pending_changes','Release engineering',0,'Retain both reports with the release record');\nreturn [{json:{rows}}];"
+      }
+    },
+    {
+      "name": "One task per change",
+      "id": "bb4c450f-6545-4143-b410-a577931c042c",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1160,
+        -65
+      ],
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "name": "Order by review window and team",
+      "id": "778ca007-20ce-4291-a28e-4a18c5bc69b8",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -65
+      ],
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "days_to_review",
+              "order": "ascending"
+            },
+            {
+              "fieldName": "owner",
+              "order": "ascending"
+            },
+            {
+              "fieldName": "component",
+              "order": "ascending"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create release review CSV",
+      "id": "19bcd2af-1d5b-4548-b29a-4a40cac0c0f4",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1660,
+        -65
+      ],
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "release-review.csv",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "name": "Download review queue",
+      "id": "5c3989f0-0d7d-455d-a7b1-d834a127c27f",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.4,
+      "position": [
+        1880,
+        -65
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "returnBinary",
+        "inputDataFieldName": "data",
+        "completionTitle": "Review queue ready",
+        "completionMessage": "Save the CSV with the release review.",
+        "options": {}
+      },
+      "webhookId": "3f6468ad-37cb-4433-ad9f-15483623684e"
+    },
+    {
+      "name": "Explain how to correct reports",
+      "id": "57b2d110-0331-4a44-86c9-f57299837197",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.4,
+      "position": [
+        855,
+        455
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "Check both reports",
+        "completionMessage": "Submit two complete PQStamp v1 JSON reports with matching review counts and recognized sources. Limit each to 500 findings and 100,000 characters. No CSV was created.",
+        "options": {}
+      },
+      "webhookId": "db531117-0504-443b-b357-65d53d29ca3d"
+    }
+  ],
+  "connections": {
+    "Submit two release reports": {
+      "main": [
+        [
+          {
+            "node": "Validate and deduplicate inventories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and deduplicate inventories": {
+      "main": [
+        [
+          {
+            "node": "Both reports consistent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Both reports consistent?": {
+      "main": [
+        [
+          {
+            "node": "Assign review owners and compare releases",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Explain how to correct reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign review owners and compare releases": {
+      "main": [
+        [
+          {
+            "node": "One task per change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One task per change": {
+      "main": [
+        [
+          {
+            "node": "Order by review window and team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order by review window and team": {
+      "main": [
+        [
+          {
+            "node": "Create release review CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create release review CSV": {
+      "main": [
+        [
+          {
+            "node": "Download review queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

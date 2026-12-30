@@ -63,7 +63,7 @@ npx pqstamp@0.2.0 audit ./services/orders --json
 
 After installation the inventory works offline. It reads selected JSON metadata in one directory and never executes project code. A dependency in a lockfile may be unused. A blank report cannot establish security or migration readiness. Use `--fail-on-review` to exit with status 1 when review items or coverage warnings remain.
 
-[Coverage and sample configuration](https://github.com/umairinam76/Post-Quantum-Security/blob/main/AUDIT.md) · [GitHub Action setup](https://github.com/umairinam76/Post-Quantum-Security/blob/main/ACTION.md) · [n8n workflow](https://github.com/umairinam76/Post-Quantum-Security/tree/main/n8n)
+[Coverage and sample configuration](https://github.com/umairinam76/Post-Quantum-Security/blob/main/AUDIT.md) · [GitHub Action setup](https://github.com/umairinam76/Post-Quantum-Security/blob/main/ACTION.md) · [Compare two releases in n8n and download a CSV queue](n8n/release-review.md)
 
 ## Sign your first policy
 
