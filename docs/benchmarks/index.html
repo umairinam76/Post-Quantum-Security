@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQStamp verification latency in Node.js and Python</title>
+<meta name="description" content="Reproduce a local ML-DSA-65 verification benchmark with 1 KiB and 64 KiB policies. Compare median and p95 latency using public PEM input.">
+<link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/benchmarks/">
+<meta property="og:type" content="article"><meta property="og:title" content="PQStamp verification latency in Node.js and Python">
+<meta property="og:description" content="Reproduce a local ML-DSA-65 verification benchmark with 1 KiB and 64 KiB policies. Compare median and p95 latency using public PEM input.">
+<meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/benchmarks/">
+<meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PQStamp verification latency in Node.js and Python","url":"https://umairinam76.github.io/Post-Quantum-Security/benchmarks/","author":{"@type":"Person","name":"Umair Inam","url":"https://umair-portfolio-brown-one.vercel.app/post-quantum-security"},"about":{"@type":"SoftwareSourceCode","@id":"https://umairinam76.github.io/Post-Quantum-Security/#pqstamp","name":"PQStamp","codeRepository":"https://github.com/umairinam76/Post-Quantum-Security"},"inLanguage":"en"}</script><style>table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px;border-bottom:1px solid #bdcdbf;text-align:right}th:first-child,td:first-child{text-align:left}thead{background:#153d32;color:white}.table{overflow:auto}h1{overflow-wrap:anywhere}</style></head>
+<body><header><div class="wrap nav"><a class="brand" href="../"><img src="../mark.svg" alt="" width="35" height="35">PQStamp</a><nav><a href="../#examples">Examples</a><a href="https://pypi.org/project/pqstamp/">PyPI</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security">GitHub</a></nav></div></header>
+<main class="wrap guide"><div class="eyebrow"><i></i> PERFORMANCE &nbsp; / &nbsp; ML-DSA-65</div>
+<h1>How long does a policy check take?</h1>
+<p class="lead">For a 1 KiB policy, the median PQStamp verification took 0.239 ms in Node.js and 0.072 ms in Python on one Linux x64 host. Each call included parsing the public PEM key.</p>
+<p>Umair Inam · 31 December 2026 · <a href="../python-nodejs/">Try the signing workflow</a></p>
+<h2>Measured verification time</h2>
+<div class="table"><table><thead><tr><th>Runtime</th><th>Size</th><th>Median</th><th>p95</th></tr></thead><tbody>
+<tr><td>Node.js 24.24.0</td><td>1 KiB</td><td>0.239 ms</td><td>1.303 ms</td></tr>
+<tr><td>Node.js 24.24.0</td><td>64 KiB</td><td>0.376 ms</td><td>1.539 ms</td></tr>
+<tr><td>Python 3.12.16</td><td>1 KiB</td><td>0.072 ms</td><td>0.178 ms</td></tr>
+<tr><td>Python 3.12.16</td><td>64 KiB</td><td>0.225 ms</td><td>0.849 ms</td></tr></tbody></table></div>
+<p>The p95 column shows the time at or below which 95% of calls finished in this run. If a service verifies a file on every request, measure that path under its own traffic before setting a latency budget.</p>
+<h2>What the scripts measure</h2>
+<p>Both scripts use a disposable key pair and sign a buffer filled with the byte for the letter a. They check that a changed message fails, then run 100 warmups and time 1,000 successful verifications per size, one at a time. Each call gets the same public PEM bytes for that runtime. The scripts take the middle pair’s mean and the 950th sorted observation.</p>
+<p>Host CPU reported as Intel Xeon Platinum 8573C. Measurements exclude installation, key generation, signing, disk reads, JSON parsing, network access and tool calls. These are separate local runs with different libraries and runtime overheads. Scheduling noise, CPU allocation and other workloads can change the results. These measurements do not establish security or production throughput.</p>
+<h2>Reproduce in Node.js</h2>
+<p>Save <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/docs/benchmarks/verify.cjs">verify.cjs</a> in a fresh directory. Use Node.js 24.24.0 for the closest comparison.</p>
+<pre><code>npm install --ignore-scripts --save-exact pqstamp@0.2.0
+node verify.cjs</code></pre>
+<h2>Reproduce in Python</h2>
+<p>Save <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/docs/benchmarks/verify.py">verify.py</a> and activate a fresh Python 3.12 virtual environment.</p>
+<pre><code>python -m pip install pqstamp==0.1.0 cryptography==51.0.1
+python verify.py</code></pre>
+<div class="expected"><strong>What to share</strong><p>Include your OS, CPU, runtime, package versions and output from all runs. Please use the synthetic inputs only. Keep private keys and customer files out of reports.</p></div>
+<div class="guide-links"><a href="../">Policy demo</a><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/1">Report independent results</a><a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md">Security model</a></div></main></body></html>
