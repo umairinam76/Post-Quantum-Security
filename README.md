@@ -12,7 +12,15 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 
 [OpenAI Responses](https://umairinam76.github.io/Post-Quantum-Security/openai/) · [LangChain](https://umairinam76.github.io/Post-Quantum-Security/langchain/) · [Express](https://umairinam76.github.io/Post-Quantum-Security/express/) · [Next.js](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)
 
-For cross-language services, the [Python SDK preview](python/) signs and verifies the same bytes using the cryptography library. See the [standalone Action](https://github.com/umairinam76/pqstamp-action) to inventory dependencies in CI.
+**Python 3.10+** · Install the [Python SDK preview from PyPI](https://pypi.org/project/pqstamp/0.1.0/) in a virtual environment.
+
+```sh
+python -m pip install pqstamp==0.1.0
+```
+
+Sign a policy in Python and verify it in Node.js, or go the other way. Both services must use the exact same bytes. [See the Python examples](python/).
+
+See the [standalone Action](https://github.com/umairinam76/pqstamp-action) to inventory dependencies in CI.
 
 [ReachFlyAI local staging case study](https://umairinam76.github.io/Post-Quantum-Security/reachflyai/) · Ten synthetic tests covering signed routing policies and fallback behavior.
 
