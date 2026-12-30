@@ -10,6 +10,8 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 [Reproduce the Python and Node.js verification benchmarks](https://umairinam76.github.io/Post-Quantum-Security/benchmarks/) · [Report an independent test](https://github.com/umairinam76/Post-Quantum-Security/issues/1)
 
+**[AI agent security guide](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/)** · Test an authorized lookup, a changed rule and a forbidden refund.
+
 ## Integration guides
 
 [OpenAI Responses](https://umairinam76.github.io/Post-Quantum-Security/openai/) · [LangChain](https://umairinam76.github.io/Post-Quantum-Security/langchain/) · [Express](https://umairinam76.github.io/Post-Quantum-Security/express/) · [Next.js](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)

@@ -6,6 +6,7 @@ This MIT-licensed developer preview has no independent security audit. Verifiers
 
 ## Start here
 
+- [AI agent security with signed policies](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/) covers verification, permission checks and stale approvals.
 - [Interactive demo and installation](https://umairinam76.github.io/Post-Quantum-Security/): Edit a refund rule and check its signature locally.
 - [Python to Node.js guide](https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/): Sign in Python, verify in Node.js and test rejection cases.
 - [npm](https://www.npmjs.com/package/pqstamp): Node.js CLI and API.
