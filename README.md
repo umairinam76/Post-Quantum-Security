@@ -1,10 +1,10 @@
-# PQStamp · Post-quantum signatures for Node.js
+# PQStamp · Post-quantum signatures for Node.js and Python
 
 **Would your AI app notice if someone changed its agent policy after approval?** Sign the approved bytes, then verify them before your application loads them.
 
 [Try the browser demo](https://umairinam76.github.io/Post-Quantum-Security/) · [Try the CLI](#try-it) · [Node.js and TypeScript](#use-in-your-app) · [Security model](SECURITY.md) · [Post-quantum security roadmap](ROADMAP.md)
 
-PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, account, API key or telemetry. Suitable for small prompts, agent policies, configuration files and release manifests.
+PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent policies, configuration files and release manifests. The Node.js CLI and API use built-in crypto with no runtime dependencies. The Python library uses cryptography. [Sign in Python and verify in Node.js](https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/).
 
 [Read the Node.js walkthrough on DEV](https://dev.to/umairinam/would-your-ai-agent-notice-an-edited-policy-verify-files-with-ml-dsa-in-nodejs-2j1l) · [Check the latest platform tests](https://github.com/umairinam76/Post-Quantum-Security/actions/workflows/test.yml)
 

@@ -1,0 +1,23 @@
+# PQStamp
+
+> PQStamp by Umair Inam signs and verifies small files, including AI agent policies, with detached ML-DSA-65 signatures. Node.js provides a CLI and API. Python provides a library. Both use the same file bytes, raw signatures and SPKI public PEM keys.
+
+This MIT-licensed developer preview has no independent security audit. Verifiers must obtain a trusted key independently, reject errors and enforce permissions and freshness separately. Signing does not encrypt files.
+
+## Start here
+
+- [Interactive demo and installation](https://umairinam76.github.io/Post-Quantum-Security/): Edit a refund rule and check its signature locally.
+- [Python to Node.js guide](https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/): Sign in Python, verify in Node.js and test rejection cases.
+- [npm](https://www.npmjs.com/package/pqstamp): Node.js CLI and API.
+- [PyPI](https://pypi.org/project/pqstamp/): Python installation and examples.
+- [Source and API](https://github.com/umairinam76/Post-Quantum-Security): Code, usage and license.
+- [Security model](https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md): Limitations and private reporting.
+
+## Examples and evidence
+
+- [OpenAI tool policies](https://umairinam76.github.io/Post-Quantum-Security/openai/)
+- [LangChain tools](https://umairinam76.github.io/Post-Quantum-Security/langchain/)
+- [Express middleware](https://umairinam76.github.io/Post-Quantum-Security/express/)
+- [Next.js routes](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)
+- [Local staging case study](https://umairinam76.github.io/Post-Quantum-Security/reachflyai/): Synthetic routing tests.
+- [Interoperability tests](https://github.com/umairinam76/Post-Quantum-Security/blob/main/python/tests/test_pqstamp.py): Python and Node.js verification in both directions.
