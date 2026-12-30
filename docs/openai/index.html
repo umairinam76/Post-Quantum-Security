@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify an OpenAI tool policy before dispatch | PQStamp</title><link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/openai/"><meta name="description" content="Check which tools the model may see, then verify the policy again before a function call runs.">
+<meta property="og:title" content="Verify an OpenAI tool policy before dispatch"><meta property="og:type" content="article"><meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/openai/"><meta property="og:description" content="Check which tools the model may see, then verify the policy again before a function call runs."><meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Verify an OpenAI tool policy before dispatch", "description": "Check which tools the model may see, then verify the policy again before a function call runs.", "url": "https://umairinam76.github.io/Post-Quantum-Security/openai/", "author": {"@type": "Person", "name": "Umair Inam", "url": "https://umair-portfolio-brown-one.vercel.app/"}, "about": ["PQStamp", "ML-DSA-65", "OpenAI Responses"]}</script></head><body>
+<header><div class="wrap nav"><a class="brand" href="../"><img width="35" height="35" alt="" src="../mark.svg">PQStamp</a><nav><a href="../#examples">Guides</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/openai.mjs">Source ↗</a></nav></div></header>
+<main class="wrap guide"><div class="eyebrow"><i></i> OPENAI RESPONSES &nbsp; / &nbsp; NODE.JS 24.8+</div>
+<h1>Verify an OpenAI tool policy before dispatch</h1><p class="lead">Check which tools the model may see, then verify the policy again before a function call runs.</p><p>By <a href="https://umair-portfolio-brown-one.vercel.app/">Umair Inam</a> · PQStamp 0.2.0 · ML-DSA-65</p>
+<h2>What can change?</h2><p>A customer asks about an order. Your app advertises lookup_order. Before the response returns, someone replaces the policy. The model has already seen the tool, but the server still controls whether it runs.</p>
+<h2>Two checks, one decision</h2><p>The first call to requireLookup runs before the SDK sends a request. The second runs in dispatch. It checks the policy again and rejects unexpected names, types and arguments. Only the application supplies the order callback.</p>
+<p>The <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/policy.mjs">shared loader</a> checks a detached signature with a separately trusted public key, parses the same verified bytes and validates the allowlist. This module uses that loader.</p>
+<pre tabindex="0" aria-label="JavaScript example"><code>// Pass an OpenAI client configured by your server. The test intercepts fetch.
+import { requireLookup } from &#x27;./policy.mjs&#x27;
+export async function requestLookup(client, readTools, question) {
+  requireLookup(readTools)
+  return client.responses.create({
+    model: process.env.OPENAI_MODEL || &#x27;gpt-4.1-mini&#x27;,
+    input: question,
+    tools: [{type: &#x27;function&#x27;, name: &#x27;lookup_order&#x27;, description: &#x27;Look up my order status&#x27;,
+      strict: true, parameters: {type: &#x27;object&#x27;, properties: {}, required: [], additionalProperties: false}}]
+  })
+}
+// A model tool call is a request. Only dispatch a locally allowed operation.
+// getMyOrder must be bound to the authenticated user and their authorized order.
+export async function dispatch(call, readTools, getMyOrder) {
+  requireLookup(readTools)
+  if (call?.type !== &#x27;function_call&#x27; || call.name !== &#x27;lookup_order&#x27; ||
+      typeof call.arguments !== &#x27;string&#x27;) throw Error(&#x27;Unexpected tool call&#x27;)
+  const args = JSON.parse(call.arguments)
+  if (!args || typeof args !== &#x27;object&#x27; || Array.isArray(args) || Object.keys(args).length)
+    throw Error(&#x27;Unexpected arguments&#x27;)
+  return getMyOrder()
+}</code></pre>
+<h2>Run the focused test</h2><p>Use Node.js 24.8 or newer with ML-DSA support. Run these commands in a fresh directory. The example uses synthetic orders and disposable keys. It needs no model credentials.</p>
+<pre tabindex="0" aria-label="Test commands"><code>git clone https://github.com/umairinam76/Post-Quantum-Security.git
+cd Post-Quantum-Security/examples
+npm ci --ignore-scripts
+node --test --test-name-pattern="OpenAI SDK" demo.test.mjs</code></pre>
+<div class="expected"><strong>Expected result</strong><p>A mock intercepts the real SDK request. With the edited policy it sees zero requests. With the approved policy the lookup returns 42. A request containing an order ID is rejected.</p></div>
+<h2>Before deployment</h2><p>Bind the callback to an authenticated user and an authorized order. Never use a model-supplied identifier as proof of access.</p><p>Enforce freshness and user permissions separately. Read the <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md">security model</a> and <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/REVIEW.md">review checklist</a>.</p>
+<div class="guide-links"><a href="../langchain/">LangChain</a><a href="../express/">Express</a><a href="../nextjs/">Next.js</a></div></main><footer class="wrap"><a href="../#lab">Try the policy demo</a><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/new">Report a problem</a></footer></body></html>

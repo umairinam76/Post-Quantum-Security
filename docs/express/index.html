@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return HTTP 403 for an unverified Express policy | PQStamp</title><link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/express/"><meta name="description" content="Guard an Express route with a signed allowlist and test its response when the policy changes.">
+<meta property="og:title" content="Return HTTP 403 for an unverified Express policy"><meta property="og:type" content="article"><meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/express/"><meta property="og:description" content="Guard an Express route with a signed allowlist and test its response when the policy changes."><meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Return HTTP 403 for an unverified Express policy", "description": "Guard an Express route with a signed allowlist and test its response when the policy changes.", "url": "https://umairinam76.github.io/Post-Quantum-Security/express/", "author": {"@type": "Person", "name": "Umair Inam", "url": "https://umair-portfolio-brown-one.vercel.app/"}, "about": ["PQStamp", "ML-DSA-65", "Express"]}</script></head><body>
+<header><div class="wrap nav"><a class="brand" href="../"><img width="35" height="35" alt="" src="../mark.svg">PQStamp</a><nav><a href="../#examples">Guides</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/express.mjs">Source ↗</a></nav></div></header>
+<main class="wrap guide"><div class="eyebrow"><i></i> EXPRESS &nbsp; / &nbsp; NODE.JS 24.8+</div>
+<h1>Return HTTP 403 for an unverified Express policy</h1><p class="lead">Guard an Express route with a signed allowlist and test its response when the policy changes.</p><p>By <a href="https://umair-portfolio-brown-one.vercel.app/">Umair Inam</a> · PQStamp 0.2.0 · ML-DSA-65</p>
+<h2>What can change?</h2><p>A service exposes an order lookup. Even a well-formed JSON file could have been edited after approval. The server can reject the request before the operation reaches the database.</p>
+<h2>Keep the error path small</h2><p>This diagnostic route returns a boolean. It keeps signing keys and policy contents out of the HTTP response. Setting no-store prevents a client from reusing an earlier permission decision.</p>
+<p>The <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/policy.mjs">shared loader</a> checks a detached signature with a separately trusted public key, parses the same verified bytes and validates the allowlist. This module uses that loader.</p>
+<pre tabindex="0" aria-label="JavaScript example"><code>import express from &#x27;express&#x27;
+import { loadTools, requireLookup } from &#x27;./policy.mjs&#x27;
+export function createApp(readTools = loadTools) {
+  const app = express()
+  app.get(&#x27;/policy&#x27;, (_req, res) =&gt; {
+    res.set(&#x27;Cache-Control&#x27;, &#x27;no-store&#x27;)
+    try { requireLookup(readTools) }
+    catch { return res.status(403).json({ allowed: false }) }
+    res.json({ allowed: true })
+  })
+  return app
+}</code></pre>
+<h2>Run the focused test</h2><p>Use Node.js 24.8 or newer with ML-DSA support. Run these commands in a fresh directory. The example uses synthetic orders and disposable keys. It needs no model credentials.</p>
+<pre tabindex="0" aria-label="Test commands"><code>git clone https://github.com/umairinam76/Post-Quantum-Security.git
+cd Post-Quantum-Security/examples
+npm ci --ignore-scripts
+node --test --test-name-pattern="Express" demo.test.mjs</code></pre>
+<div class="expected"><strong>Expected result</strong><p>A loopback server receives two requests to /policy. With an approved allowlist it returns 200. When the loader receives the changed file it returns 403.</p></div>
+<h2>Before deployment</h2><p>Perform the check in the protected operation too. A separate status endpoint cannot authorize a later request. Record failures in private logs without storing keys or raw policy text.</p><p>Enforce freshness and user permissions separately. Read the <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md">security model</a> and <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/REVIEW.md">review checklist</a>.</p>
+<div class="guide-links"><a href="../openai/">OpenAI Responses</a><a href="../langchain/">LangChain</a><a href="../nextjs/">Next.js</a></div></main><footer class="wrap"><a href="../#lab">Try the policy demo</a><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/new">Report a problem</a></footer></body></html>

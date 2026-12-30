@@ -1,0 +1,23 @@
+name: Python and Node interoperability
+on:
+  push:
+    branches: [main]
+    paths: ['python/**', 'index.js', '.github/workflows/python.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - run: python3 -m venv .venv
+      - run: .venv/bin/python -m pip install ./python
+      - run: .venv/bin/python -m unittest discover -s python/tests -v

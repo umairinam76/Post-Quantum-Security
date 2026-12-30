@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqstamp"
+version = "0.1.0"
+description = "ML-DSA-65 detached signatures compatible with PQStamp for Node.js"
+authors = [{name = "Umair Inam"}]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["cryptography>=50.0.0"]
+readme = "README.md"
+
+[project.urls]
+Repository = "https://github.com/umairinam76/Post-Quantum-Security"
+[tool.setuptools]
+packages = ["pqstamp"]

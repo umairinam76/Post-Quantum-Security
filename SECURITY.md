@@ -1,6 +1,8 @@
 # PQStamp security model
 
-PQStamp 0.1 is an unaudited developer tool for signing small artifacts. It delegates ML-DSA-65 key generation and raw detached signatures to Node's crypto implementation. It has no network calls, telemetry, dependencies or installation scripts.
+The PQStamp Node.js package is an unaudited developer tool for signing small artifacts. It delegates ML-DSA-65 key generation and raw detached signatures to Node's crypto implementation. It has no network calls, telemetry, dependencies or installation scripts.
+
+The [Python preview](python/) delegates signing and verification to the cryptography package. It has the same trust requirements as the Node.js API. Use the SDK in a trusted environment with a supported provider. Neither preview has an independent audit.
 
 ## Trust boundary
 

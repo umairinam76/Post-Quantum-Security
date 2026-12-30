@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recheck a signed policy on every LangChain tool call | PQStamp</title><link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/langchain/"><meta name="description" content="Verify permissions inside a LangChain tool so a policy change takes effect after the tool has been created.">
+<meta property="og:title" content="Recheck a signed policy on every LangChain tool call"><meta property="og:type" content="article"><meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/langchain/"><meta property="og:description" content="Verify permissions inside a LangChain tool so a policy change takes effect after the tool has been created."><meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Recheck a signed policy on every LangChain tool call", "description": "Verify permissions inside a LangChain tool so a policy change takes effect after the tool has been created.", "url": "https://umairinam76.github.io/Post-Quantum-Security/langchain/", "author": {"@type": "Person", "name": "Umair Inam", "url": "https://umair-portfolio-brown-one.vercel.app/"}, "about": ["PQStamp", "ML-DSA-65", "LangChain"]}</script></head><body>
+<header><div class="wrap nav"><a class="brand" href="../"><img width="35" height="35" alt="" src="../mark.svg">PQStamp</a><nav><a href="../#examples">Guides</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/langchain.mjs">Source ↗</a></nav></div></header>
+<main class="wrap guide"><div class="eyebrow"><i></i> LANGCHAIN &nbsp; / &nbsp; NODE.JS 24.8+</div>
+<h1>Recheck a signed policy on every LangChain tool call</h1><p class="lead">Verify permissions inside a LangChain tool so a policy change takes effect after the tool has been created.</p><p>By <a href="https://umair-portfolio-brown-one.vercel.app/">Umair Inam</a> · PQStamp 0.2.0 · ML-DSA-65</p>
+<h2>What can change?</h2><p>An agent can keep a tool in memory for many turns. During that time an operator may replace a policy or remove a permission. The object still exists. The next invocation must consult the current policy.</p>
+<h2>Put the check inside the callback</h2><p>The tool accepts a loader function. The factory checks the initial snapshot, and the callback checks the current snapshot before reading order data. A strict Zod schema rejects additional arguments.</p>
+<p>The <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/policy.mjs">shared loader</a> checks a detached signature with a separately trusted public key, parses the same verified bytes and validates the allowlist. This module uses that loader.</p>
+<pre tabindex="0" aria-label="JavaScript example"><code>import { tool } from &#x27;@langchain/core/tools&#x27;
+import { z } from &#x27;zod&#x27;
+import { requireLookup } from &#x27;./policy.mjs&#x27;
+
+export function orderTool(readTools, getMyOrder) {
+  requireLookup(readTools)
+  return tool(async () =&gt; {
+    requireLookup(readTools)
+    return getMyOrder()
+  }, { name: &#x27;lookup_order&#x27;, description: &#x27;Get my order status&#x27;, schema: z.object({}).strict() })
+}</code></pre>
+<h2>Run the focused test</h2><p>Use Node.js 24.8 or newer with ML-DSA support. Run these commands in a fresh directory. The example uses synthetic orders and disposable keys. It needs no model credentials.</p>
+<pre tabindex="0" aria-label="Test commands"><code>git clone https://github.com/umairinam76/Post-Quantum-Security.git
+cd Post-Quantum-Security/examples
+npm ci --ignore-scripts
+node --test --test-name-pattern="LangChain" demo.test.mjs</code></pre>
+<div class="expected"><strong>Expected result</strong><p>The first invocation returns shipped. The test then changes the policy source while keeping the same tool instance. The second invocation rejects the edit.</p></div>
+<h2>Before deployment</h2><p>Use a trusted loader that refreshes when the policy changes. A cached allowlist with no invalidation cannot reflect an emergency revocation.</p><p>Enforce freshness and user permissions separately. Read the <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md">security model</a> and <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/REVIEW.md">review checklist</a>.</p>
+<div class="guide-links"><a href="../openai/">OpenAI Responses</a><a href="../express/">Express</a><a href="../nextjs/">Next.js</a></div></main><footer class="wrap"><a href="../#lab">Try the policy demo</a><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/new">Report a problem</a></footer></body></html>

@@ -8,6 +8,12 @@ PQStamp uses Node's built-in ML-DSA-65 implementation. No runtime dependencies, 
 
 [Read the Node.js walkthrough on DEV](https://dev.to/umairinam/would-your-ai-agent-notice-an-edited-policy-verify-files-with-ml-dsa-in-nodejs-2j1l) · [Check the latest platform tests](https://github.com/umairinam76/Post-Quantum-Security/actions/workflows/test.yml)
 
+## Integration guides
+
+[OpenAI Responses](https://umairinam76.github.io/Post-Quantum-Security/openai/) · [LangChain](https://umairinam76.github.io/Post-Quantum-Security/langchain/) · [Express](https://umairinam76.github.io/Post-Quantum-Security/express/) · [Next.js](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)
+
+For cross-language services, the [Python SDK preview](python/) signs and verifies the same bytes using the cryptography library. See the [standalone Action](https://github.com/umairinam76/pqstamp-action) to inventory dependencies in CI.
+
 ## Try it
 
 **[Open the interactive policy lab](https://umairinam76.github.io/Post-Quantum-Security/)** to change one refund rule and verify the original signature without an install. PQStamp signed the sample in Node.js. A separate browser verifier checks your edits locally.

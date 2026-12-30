@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://umairinam76.github.io/Post-Quantum-Security/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://umairinam76.github.io/Post-Quantum-Security/</loc></url>
+  <url><loc>https://umairinam76.github.io/Post-Quantum-Security/openai/</loc></url>
+  <url><loc>https://umairinam76.github.io/Post-Quantum-Security/langchain/</loc></url>
+  <url><loc>https://umairinam76.github.io/Post-Quantum-Security/express/</loc></url>
+  <url><loc>https://umairinam76.github.io/Post-Quantum-Security/nextjs/</loc></url>
+</urlset>
