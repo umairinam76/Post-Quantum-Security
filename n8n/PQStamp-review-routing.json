@@ -1,0 +1,209 @@
+{
+  "name": "Route Node.js cryptography inventory reports for review with PQStamp",
+  "nodes": [
+    {
+      "name": "Run sample",
+      "id": "71463567-3a5c-41ca-a8ae-511b7f6ae7d3",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Sample PQStamp report",
+      "id": "05db47a9-a939-4559-933b-b0ba0900a44e",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"schemaVersion\": 1,\n  \"inputs\": [\n    \"package.json\",\n    \"package-lock.json\"\n  ],\n  \"findings\": [\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"dependencies\",\n      \"item\": \"@noble/post-quantum\",\n      \"usage\": \"Post-quantum primitives\"\n    },\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"dependencies\",\n      \"item\": \"pqstamp\",\n      \"usage\": \"File signature verification\"\n    },\n    {\n      \"priority\": \"confirm\",\n      \"source\": \"package-lock.json (lock only)\",\n      \"item\": \"@noble/curves\",\n      \"usage\": \"Curve operations\"\n    }\n  ],\n  \"reviewCount\": 3,\n  \"nextSteps\": [\n    {\n      \"priority\": \"confirm\",\n      \"action\": \"Confirm where this dependency or setting is used and which operations it enables.\"\n    }\n  ],\n  \"warnings\": [],\n  \"limits\": \"Partial inventory only. No code execution, network checks, safety score or certification.\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Summarize for review",
+      "id": "90690043-11d1-44c7-a7b7-0fd00b011962",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(({json:r},i)=>{\n  const invalid=()=>{throw new Error(\"Expected PQStamp audit --json (schema 1). Check the report before importing.\")};\n  if(!r || r.schemaVersion!==1 || !Array.isArray(r.inputs) || !Array.isArray(r.findings) || !Array.isArray(r.warnings)) invalid();\n  const counts={plan:0,confirm:0,validate:0,record:0};\n  for(const row of r.findings){\n    if(!row || typeof row.priority!==\"string\" || !Object.hasOwn(counts,row.priority)) invalid();\n    counts[row.priority]++;\n  }\n  const reviewCount=counts.plan+counts.confirm+counts.validate;\n  if(reviewCount!==r.reviewCount) invalid();\n  const coverageMissing=r.inputs.length===0;\n  const warningCount=r.warnings.length;\n  const needsReview=coverageMissing || warningCount>0 || reviewCount>0;\n  return {json:{...counts,reviewCount,warningCount,coverageMissing,needsReview},pairedItem:{item:i}};\n});"
+      }
+    },
+    {
+      "id": "4cb2d303-9153-4111-9468-a6a9d79a50c8",
+      "name": "Needs human review?",
+      "position": [
+        760,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4046fa6d-1888-4f0e-8b75-701b5717df6d",
+              "leftValue": "={{ $json.needsReview }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e39ee4b-ffa9-4998-810f-d2b72fb81671",
+      "name": "Queue for human review",
+      "position": [
+        1050,
+        -120
+      ],
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "603ff949-2800-446e-8bba-7b8e2bd4cf77",
+      "name": "Record summary only",
+      "position": [
+        1050,
+        120
+      ],
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "70e47305-1d85-4be8-bf98-034e3e08ce01",
+      "name": "Start here",
+      "position": [
+        -90,
+        -345
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Try a local report\nExecute the sample to see three dependencies queued for review. No credentials or network calls are needed.\n\nRun `npx pqstamp@0.2.0 audit --json` in a Node.js project. Replace the sample JSON in Edit Fields with the output or use a trusted source of parsed JSON items.",
+        "width": 495,
+        "height": 280,
+        "color": 4
+      }
+    },
+    {
+      "id": "b8456fc9-c75e-40aa-a61a-5d7ce575150f",
+      "name": "How it works",
+      "position": [
+        440,
+        -345
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Count review items\nOne report per item. The Code node checks the schema and counts each priority. A bad count stops execution. Only counts and flags go to the next step.\n\nKeep input reports private. Check your execution retention settings before using project data.",
+        "width": 445,
+        "height": 280,
+        "color": 5
+      }
+    },
+    {
+      "id": "bd746fef-ab44-4654-b6d9-754287185109",
+      "name": "Choose destinations",
+      "position": [
+        1240,
+        -120
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Choose destinations\nReplace the two placeholders with a review queue and an internal log. Warnings and missing coverage also go to review.\n\nAn empty queue cannot certify security or approve a deployment.",
+        "width": 350,
+        "height": 310,
+        "color": 3
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample PQStamp report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample PQStamp report": {
+      "main": [
+        [
+          {
+            "node": "Summarize for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize for review": {
+      "main": [
+        [
+          {
+            "node": "Needs human review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs human review?": {
+      "main": [
+        [
+          {
+            "node": "Queue for human review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record summary only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

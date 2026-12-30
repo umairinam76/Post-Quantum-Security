@@ -31,3 +31,14 @@ test('malformed and inconsistent reports stop the workflow',()=>{
   for (const change of [{schemaVersion:2},{reviewCount:0},{warnings:null},{findings:[{priority:'constructor'}]}])
     assert.throws(()=>summarize({...sample,...change}),/Expected PQStamp/)
 })
+
+test('routing template uses the reviewed logic and connects both manual destinations',()=>{
+  const routed = require('./PQStamp-review-routing.json')
+  const byName = name => routed.nodes.find(n=>n.name===name)
+  assert.equal(routed.active,false)
+  assert.deepEqual(JSON.parse(byName('Sample PQStamp report').parameters.jsonOutput),sample)
+  assert.equal(byName('Summarize for review').parameters.jsCode,flow.nodes[2].parameters.jsCode)
+  assert.equal(byName('Needs human review?').parameters.conditions.conditions[0].leftValue,'={{ $json.needsReview }}')
+  assert.deepEqual(routed.connections['Needs human review?'].main.map(path=>path[0].node),['Queue for human review','Record summary only'])
+  assert.equal(routed.nodes.some(n=>n.credentials),false)
+})
