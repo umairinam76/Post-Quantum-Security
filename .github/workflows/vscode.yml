@@ -1,0 +1,47 @@
+name: VS Code preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "vscode/**"
+      - "docs/vscode/*.vsix"
+      - ".github/workflows/vscode.yml"
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+      - name: Run file tests and rebuild the extension
+        working-directory: vscode
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Check the public VSIX against the fresh build
+        run: |
+          set -eu
+          package="docs/vscode/pqstamp-$(node -p "require('./vscode/package.json').version").vsix"
+          unzip -q "$package" -d "$RUNNER_TEMP/package"
+          cmp vscode/dist/extension.cjs "$RUNNER_TEMP/package/extension/dist/extension.cjs"
+          cmp vscode/package.json "$RUNNER_TEMP/package/extension/package.json"
+      - name: Activate packaged commands in a desktop VS Code window
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/editor"
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 120 https://update.code.visualstudio.com/latest/linux-x64/stable -o "$RUNNER_TEMP/code.tar.gz"
+          tar xzf "$RUNNER_TEMP/code.tar.gz" -C "$RUNNER_TEMP/editor" --strip-components=1
+          "$RUNNER_TEMP/editor/bin/code" --version
+          xvfb-run -a "$RUNNER_TEMP/editor/code" --disable-gpu --disable-updates --skip-welcome --skip-release-notes \
+            --user-data-dir="$RUNNER_TEMP/profile" --extensions-dir="$RUNNER_TEMP/extensions" \
+            --extensionDevelopmentPath="$RUNNER_TEMP/package/extension" \
+            --extensionTestsPath="$GITHUB_WORKSPACE/vscode/host-test.cjs"
