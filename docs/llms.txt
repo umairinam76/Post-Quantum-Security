@@ -30,3 +30,7 @@ This MIT-licensed developer preview has no independent security audit. Verifiers
 - [Next.js routes](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)
 - [Local staging case study](https://umairinam76.github.io/Post-Quantum-Security/reachflyai/): Synthetic routing tests.
 - [Interoperability tests](https://github.com/umairinam76/Post-Quantum-Security/blob/main/python/tests/test_pqstamp.py): Python and Node.js verification in both directions.
+
+## Optional implementation support
+
+- [PQStamp staging pilot by Umair Inam](https://umair-portfolio-brown-one.vercel.app/pqstamp) covers one action in one Node.js or Python service for US$750, with four tests and a handoff. The MIT software remains free.

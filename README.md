@@ -12,6 +12,8 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 **[AI agent security guide](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/)** · Test an authorized lookup, a changed rule and a forbidden refund.
 
+**Want help integrating PQStamp?** The software is free under MIT. [Umair’s optional US$750 staging pilot](https://umair-portfolio-brown-one.vercel.app/pqstamp?utm_source=github&utm_medium=referral&utm_campaign=pqstamp_pilot&utm_content=readme) covers one action in one Node.js or Python service, four automated tests and a rollout checklist.
+
 ## VS Code preview
 
 [Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=umairinam76.pqstamp) or run `code --install-extension umairinam76.pqstamp`. In a trusted desktop window, open **PQStamp: Run Policy Demo** in the Command Palette.
