@@ -12,6 +12,10 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 **[AI agent security guide](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/)** · Test an authorized lookup, a changed rule and a forbidden refund.
 
+## VS Code preview
+
+[Download the VSIX and watch the 30-second demo](https://umairinam76.github.io/Post-Quantum-Security/vscode/) · [Read the source](vscode/) · [Report a test result](https://github.com/umairinam76/Post-Quantum-Security/issues/new?template=vscode.yml). Verify a saved file locally using a trusted public key. No signing keys required.
+
 ## Integration guides
 
 [Run the MCP client and server example](examples/mcp/) · [How to check a tool request before a calendar read](https://umairinam76.github.io/Post-Quantum-Security/mcp/). Seven tests, in-memory transport, no API key.

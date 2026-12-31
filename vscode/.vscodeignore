@@ -1,0 +1,9 @@
+node_modules/**
+.gitignore
+.vscodeignore
+package-lock.json
+test.cjs
+host-test.cjs
+extension.cjs
+verify.cjs
+*.vsix

@@ -6,6 +6,8 @@ This MIT-licensed developer preview has no independent security audit. Verifiers
 
 ## Start here
 
+- [VS Code preview](https://umairinam76.github.io/Post-Quantum-Security/vscode/) verifies a local file with a trusted public PEM and detached signature. Includes a 30-second demo.
+
 - [AI agent security with signed policies](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/) covers verification, permission checks and stale approvals.
 - [Interactive demo and installation](https://umairinam76.github.io/Post-Quantum-Security/): Edit a refund rule and check its signature locally.
 - [Python to Node.js guide](https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/): Sign in Python, verify in Node.js and test rejection cases.

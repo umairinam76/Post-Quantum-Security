@@ -1,0 +1,34 @@
+name: VS Code preview feedback
+description: Share a reproducible result with synthetic inputs only.
+title: "[VS Code] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic inputs only. Omit keys, signatures, paths, logs and client data. For security concerns see [private reporting](https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md).
+  - type: input
+    id: platform
+    attributes:
+      label: OS, VS Code version and extension version
+      placeholder: macOS, VS Code 1.x, PQStamp 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened?
+      options:
+        - Both demo checks passed
+        - Both demo checks passed and I verified my own synthetic file
+        - Install or activation failed
+        - A result was different from what I expected
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you try and what would you change?
+      description: Include a minimal synthetic example or a short description of the confusing step.
+    validations:
+      required: true

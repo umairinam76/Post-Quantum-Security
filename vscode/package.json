@@ -1,0 +1,29 @@
+{
+  "name":"pqstamp",
+  "displayName":"PQStamp • Verify signed files",
+  "description":"Check a saved file and its detached ML-DSA-65 signature locally. Try an offline AI policy demo.",
+  "version":"0.1.0",
+  "publisher":"umairinam76",
+  "license":"MIT",
+  "icon":"icon.png",
+  "engines":{"vscode":"^1.95.0"},
+  "categories":["Other"],
+  "repository":{"type":"git","url":"https://github.com/umairinam76/Post-Quantum-Security.git","directory":"vscode"},
+  "homepage":"https://umairinam76.github.io/Post-Quantum-Security/vscode/",
+  "main":"./dist/extension.cjs",
+  "extensionKind":["ui"],
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "contributes":{
+    "commands":[
+      {"command":"pqstamp.verify","title":"Verify Saved File","category":"PQStamp"},
+      {"command":"pqstamp.demo","title":"Run Policy Demo","category":"PQStamp"}
+    ],
+    "menus":{"editor/context":[{"command":"pqstamp.verify","when":"resourceScheme == file","group":"navigation@98"}]}
+  },
+  "scripts":{
+    "build":"esbuild extension.cjs --bundle --platform=node --target=node20 --external:vscode --outfile=dist/extension.cjs",
+    "test":"node --test test.cjs",
+    "vscode:prepublish":"npm run build"
+  },
+  "devDependencies":{"@noble/post-quantum":"0.8.1","esbuild":"0.28.2"}
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify ML-DSA-65 file signatures in VS Code | PQStamp</title>
+<meta name="description" content="Try PQStamp for VS Code offline, then check a saved AI policy against its detached signature and a trusted public key. Includes installation and troubleshooting.">
+<link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/vscode/">
+<meta property="og:type" content="article"><meta property="og:title" content="Verify ML-DSA-65 file signatures in VS Code">
+<meta property="og:description" content="Try PQStamp for VS Code offline, then check a saved AI policy against its detached signature and a trusted public key. Includes installation and troubleshooting.">
+<meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/vscode/">
+<meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Verify ML-DSA-65 file signatures in VS Code","url":"https://umairinam76.github.io/Post-Quantum-Security/vscode/","author":{"@type":"Person","name":"Umair Inam","url":"https://umair-portfolio-brown-one.vercel.app/post-quantum-security"},"about":{"@type":"SoftwareSourceCode","@id":"https://umairinam76.github.io/Post-Quantum-Security/#pqstamp","name":"PQStamp","codeRepository":"https://github.com/umairinam76/Post-Quantum-Security"},"datePublished":"2026-12-31","description":"Try PQStamp for VS Code offline, then check a saved AI policy against its detached signature and a trusted public key. Includes installation and troubleshooting.","inLanguage":"en"}</script></head>
+<body><header><div class="wrap nav"><a class="brand" href="../"><img src="../mark.svg" alt="" width="35" height="35">PQStamp</a><nav><a href="../#examples">Examples</a><a href="https://pypi.org/project/pqstamp/">PyPI</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security">GitHub</a></nav></div></header>
+<main class="wrap guide">
+<div class="eyebrow"><i></i> VS CODE &nbsp; / &nbsp; DEVELOPER PREVIEW 0.1.0</div>
+<h1>Verify a signed file<br><em>inside VS Code</em></h1>
+<p class="lead">Check the exact bytes of a saved policy, prompt or configuration file against an ML-DSA-65 signature. PQStamp runs locally when you ask. It needs no account, signing key or terminal.</p>
+<p><a href="pqstamp-0.1.0.vsix" download>Download PQStamp 0.1.0 for desktop VS Code</a> · <a href="https://github.com/umairinam76/Post-Quantum-Security/tree/main/vscode">Inspect the source</a></p>
+<p>Manual VSIX installation. This preview has no independent security audit. Review the code and install only from a source you trust.</p>
+<details><summary>Compare the installer SHA-256 checksum</summary><pre><code>f485eca0b75e15e4f8b23489d5edb87f14ca297ce1fef405c6f65a85ab9b2cf1</code></pre><p>Compare the downloaded file with this value to catch transfer errors. An authenticated source is still required.</p></details>
+<h2>Run the offline demo</h2>
+<ol><li>In desktop VS Code 1.95 or newer, choose Extensions → … → Install from VSIX and select the downloaded file.</li>
+<li>In a trusted window, open the Command Palette and select <strong>PQStamp: Run Policy Demo</strong>.</li>
+<li>Look in the PQStamp output panel. The original refund rule should match. The edit should fail with the same signature.</li></ol>
+<pre><code>{"refunds":"approval_required"}   MATCH
+{"refunds":"automatic"}   REJECTED</code></pre>
+<video controls playsinline preload="metadata" width="416" style="max-width:100%;height:auto;border-radius:16px" aria-label="30-second silent demo of the refund policy change" src="PQStamp-demo.mp4"></video>
+<p><a href="PQStamp-demo.mp4">Watch the 30-second demo</a> · <a href="../">Edit the sample in your browser</a></p>
+<h2>Check a file you received</h2>
+<p>Open a saved local file such as <code>policy.json</code>. Put the raw signature beside it as <code>policy.json.sig</code>. Get the public PEM through a separate trusted channel. A replacement file and a replacement key from the same sender can match.</p>
+<p>Run <strong>PQStamp: Verify Saved File</strong> and select the public key. Compare the displayed SHA-256 fingerprint of the SPKI DER key with a trusted record. Never choose a private key. Review the saved file again after any edit.</p>
+<h2>What does a mismatch mean?</h2>
+<p>Check the public key, signature and exact bytes, including line endings. Files must be regular local files of at most 16 MiB. Save edits first. Missing inputs or an error leave the file unverified. Your application must also check permissions and the current revision at runtime.</p>
+<aside class="expected"><strong>Help test this preview</strong><p>VS Code 1.151.1 installed the package on Linux x64. Eight file tests and six simulated editor checks passed locally. A live editor window still needs verification. <a href="https://github.com/umairinam76/Post-Quantum-Security/issues/new?template=vscode.yml">Report a result on your platform</a> with synthetic data only.</p></aside>
+<h2>Planning an enterprise rollout?</h2>
+<p>Start with one file and one decision. For example, which policy revision may a scheduling agent load before reading a calendar? Umair Inam offers paid integration work covering trusted key distribution, permission checks and tests for denied requests. The open-source package remains free.</p>
+<p><a href="https://umair-portfolio-brown-one.vercel.app/post-quantum-security?utm_source=pqstamp&amp;utm_medium=referral&amp;utm_campaign=vscode#pilot">Plan a pilot with Umair</a> · <a href="../mcp/">Review the seven MCP tests</a></p></main></body></html>

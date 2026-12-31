@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link rel="self" href="https://umairinam76.github.io/Post-Quantum-Security/updates.xml" type="application/rss+xml" />
     <item>
+      <title>Verify ML-DSA-65 file signatures in VS Code</title>
+      <link>https://umairinam76.github.io/Post-Quantum-Security/vscode/</link>
+      <guid>https://umairinam76.github.io/Post-Quantum-Security/vscode/</guid>
+      <description>Try PQStamp for VS Code offline, then check a saved AI policy against its detached signature and a trusted public key. Includes installation and troubleshooting.</description>
+      <pubDate>Thu, 31 Dec 2026 15:01:00 GMT</pubDate>
+    </item>
+    <item>
       <title>MCP tool authorization in Node.js with signed policies</title>
       <link>https://umairinam76.github.io/Post-Quantum-Security/mcp/</link>
       <guid>https://umairinam76.github.io/Post-Quantum-Security/mcp/</guid>
