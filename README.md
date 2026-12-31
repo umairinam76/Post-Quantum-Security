@@ -14,7 +14,9 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 ## VS Code preview
 
-[Download the VSIX and watch the 30-second demo](https://umairinam76.github.io/Post-Quantum-Security/vscode/) · [Read the source](vscode/) · [Report a test result](https://github.com/umairinam76/Post-Quantum-Security/issues/new?template=vscode.yml). Verify a saved file locally using a trusted public key. No signing keys required.
+[Install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=umairinam76.pqstamp) or run `code --install-extension umairinam76.pqstamp`. In a trusted desktop window, open **PQStamp: Run Policy Demo** in the Command Palette.
+
+[Test the key picker and watch the 30-second demo](https://umairinam76.github.io/Post-Quantum-Security/vscode/) · [Read the source](vscode/) · [Report a test result](https://github.com/umairinam76/Post-Quantum-Security/issues/new?template=vscode.yml). Verify a saved file locally using a trusted public key. No signing keys required.
 
 ## Integration guides
 

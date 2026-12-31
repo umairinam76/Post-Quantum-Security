@@ -16,11 +16,13 @@
 <div class="eyebrow"><i></i> VS CODE &nbsp; / &nbsp; DEVELOPER PREVIEW 0.1.0</div>
 <h1>Verify a signed file<br><em>inside VS Code</em></h1>
 <p class="lead">Check the exact bytes of a saved policy, prompt or configuration file against an ML-DSA-65 signature. PQStamp runs locally when you ask. It needs no account, signing key or terminal.</p>
-<p><a href="pqstamp-0.1.0.vsix" download>Download PQStamp 0.1.0 for desktop VS Code</a> · <a href="https://github.com/umairinam76/Post-Quantum-Security/tree/main/vscode">Inspect the source</a></p>
-<p>Manual VSIX installation. This preview has no independent security audit. Review the code and install only from a source you trust.</p>
+<p><a href="https://marketplace.visualstudio.com/items?itemName=umairinam76.pqstamp">Install PQStamp from Visual Studio Marketplace</a> · <a href="pqstamp-0.1.0.vsix" download>Download the 0.1.0 VSIX</a> · <a href="https://github.com/umairinam76/Post-Quantum-Security/tree/main/vscode">Inspect the source</a></p>
+<p>This preview has no independent security audit. Review the code and install only from a source you trust.</p>
 <details><summary>Compare the installer SHA-256 checksum</summary><pre><code>f485eca0b75e15e4f8b23489d5edb87f14ca297ce1fef405c6f65a85ab9b2cf1</code></pre><p>Compare the downloaded file with this value to catch transfer errors. An authenticated source is still required.</p></details>
 <h2>Run the offline demo</h2>
-<ol><li>In desktop VS Code 1.95 or newer, choose Extensions → … → Install from VSIX and select the downloaded file.</li>
+<p>In desktop VS Code 1.95 or newer, open Extensions, search for <code>@id:umairinam76.pqstamp</code> and choose Install. You can also install from a terminal with the VS Code command line.</p>
+<pre><code>code --install-extension umairinam76.pqstamp</code></pre>
+<ol><li>If you downloaded the VSIX instead, choose Extensions → … → Install from VSIX and select the downloaded file. Skip this step if you installed from the Marketplace.</li>
 <li>In a trusted window, open the Command Palette and select <strong>PQStamp: Run Policy Demo</strong>.</li>
 <li>Look in the PQStamp output panel. The original refund rule should match. The edit should fail with the same signature.</li></ol>
 <pre><code>{"refunds":"approval_required"}   MATCH
