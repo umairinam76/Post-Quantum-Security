@@ -28,6 +28,8 @@ npm test</code></pre>
 <p><a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/mcp/server.mjs">Read the server handler</a> · <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/mcp/server.test.mjs">Read the test cases</a></p>
 <h2>Measure the side effect</h2>
 <p>The allowed request should reach the availability provider once. Each denied request must leave the provider log empty. The six denied cases cover an edit, a retired signed revision, an empty permission list, a different location, an unexpected tool in the signed file and a missing approval.</p>
+<h2>Check why the server refused</h2>
+<p>A retired revision and a disallowed location both return <code>Request denied</code>. A test could see zero reads and still miss which rule fired. Following <a href="https://dev.to/alexsterling/comment/4374m">Alex Sterling’s suggestion</a>, each denial now checks for exactly one server-side event with the expected reason, such as <code>retired_revision</code>. The client receives the same generic error. The in-memory recorder receives only the tool name and reason code.</p>
 <h2>Before connecting a real calendar</h2>
 <p>Use a server-authenticated session to derive the caller’s organization and location permissions. Keep signing keys separate from the runtime. Supply the current revision from trusted deployment state. Enforce the same location limits in the data layer. Booking an appointment needs separate permission and duplicate protection.</p>
 <p>This developer preview tests a read-only tool. Authentication, network transport and booking writes are outside the example. PQStamp has no independent security audit.</p>
