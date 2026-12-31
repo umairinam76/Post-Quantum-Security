@@ -14,6 +14,8 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 ## Integration guides
 
+[Run the MCP client and server example](examples/mcp/) · [How to check a tool request before a calendar read](https://umairinam76.github.io/Post-Quantum-Security/mcp/). Seven tests, in-memory transport, no API key.
+
 [OpenAI Responses](https://umairinam76.github.io/Post-Quantum-Security/openai/) · [LangChain](https://umairinam76.github.io/Post-Quantum-Security/langchain/) · [Express](https://umairinam76.github.io/Post-Quantum-Security/express/) · [Next.js](https://umairinam76.github.io/Post-Quantum-Security/nextjs/)
 
 **Python 3.10+** · Install the [Python SDK preview from PyPI](https://pypi.org/project/pqstamp/0.1.0/) in a virtual environment.

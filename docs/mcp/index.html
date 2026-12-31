@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP tool authorization in Node.js with signed policies | PQStamp</title>
+<meta name="description" content="Run seven MCP client and server tests with PQStamp. Check the approved policy, active revision and caller scope before an availability tool reads the calendar.">
+<link rel="canonical" href="https://umairinam76.github.io/Post-Quantum-Security/mcp/">
+<meta property="og:type" content="article"><meta property="og:title" content="MCP tool authorization in Node.js with signed policies">
+<meta property="og:description" content="Run seven MCP client and server tests with PQStamp. Check the approved policy, active revision and caller scope before an availability tool reads the calendar.">
+<meta property="og:url" content="https://umairinam76.github.io/Post-Quantum-Security/mcp/">
+<meta property="og:image" content="https://umairinam76.github.io/Post-Quantum-Security/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MCP tool authorization in Node.js with signed policies","url":"https://umairinam76.github.io/Post-Quantum-Security/mcp/","author":{"@type":"Person","name":"Umair Inam","url":"https://umair-portfolio-brown-one.vercel.app/post-quantum-security"},"about":{"@type":"SoftwareSourceCode","@id":"https://umairinam76.github.io/Post-Quantum-Security/#pqstamp","name":"PQStamp","codeRepository":"https://github.com/umairinam76/Post-Quantum-Security"},"datePublished":"2026-12-31","description":"Run seven MCP client and server tests with PQStamp. Check the approved policy, active revision and caller scope before an availability tool reads the calendar.","inLanguage":"en"}</script></head>
+<body><header><div class="wrap nav"><a class="brand" href="../"><img src="../mark.svg" alt="" width="35" height="35">PQStamp</a><nav><a href="../#examples">Examples</a><a href="https://pypi.org/project/pqstamp/">PyPI</a><a class="outline" href="https://github.com/umairinam76/Post-Quantum-Security">GitHub</a></nav></div></header>
+<main class="wrap guide">
+<div class="eyebrow"><i></i> MODEL CONTEXT PROTOCOL &nbsp; / &nbsp; NODE.JS</div>
+<h1>MCP tool authorization<br><em>before a calendar read</em></h1>
+<p class="lead">A scheduling assistant may list appointments at the north office. What happens when it asks for the south office? The tool is registered and the policy signature is valid. The server should still deny this caller access.</p>
+<p>By <a href="https://umair-portfolio-brown-one.vercel.app/agentic-ai">Umair Inam</a> · 31 December 2026</p>
+<h2>Run the seven tests</h2>
+<p>Use Node.js with ML-DSA-65 support. This example ran on Node 24.24.0. After installation the SDK client and server communicate in memory, with synthetic availability and no model API.</p>
+<pre><code>git clone --depth 1 https://github.com/umairinam76/Post-Quantum-Security.git
+cd Post-Quantum-Security/examples/mcp
+npm ci --ignore-scripts
+npm test</code></pre>
+<h2>Where to put the check</h2>
+<p>Inside the handler, copy the policy bytes, verify that snapshot against the trusted public key and parse the same snapshot. Check the schema and compare the signed revision with a separately supplied active revision. Then check both the tool name and the caller’s permission for the requested location.</p>
+<p><a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/mcp/server.mjs">Read the server handler</a> · <a href="https://github.com/umairinam76/Post-Quantum-Security/blob/main/examples/mcp/server.test.mjs">Read the test cases</a></p>
+<h2>Measure the side effect</h2>
+<p>The allowed request should reach the availability provider once. Each denied request must leave the provider log empty. The six denied cases cover an edit, a retired signed revision, an empty permission list, a different location, an unexpected tool in the signed file and a missing approval.</p>
+<h2>Before connecting a real calendar</h2>
+<p>Use a server-authenticated session to derive the caller’s organization and location permissions. Keep signing keys separate from the runtime. Supply the current revision from trusted deployment state. Enforce the same location limits in the data layer. Booking an appointment needs separate permission and duplicate protection.</p>
+<p>This developer preview tests a read-only tool. Authentication, network transport and booking writes are outside the example. PQStamp has no independent security audit.</p>
+<div class="guide-links"><a href="../ai-agent-security/">Policy checks</a><a href="../python-nodejs/">Python to Node.js</a><a href="../benchmarks/">Benchmarks</a><a href="https://github.com/umairinam76/Post-Quantum-Security/issues/1">Share test results</a></div></main></body></html>

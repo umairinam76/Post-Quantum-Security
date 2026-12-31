@@ -16,6 +16,8 @@ This MIT-licensed developer preview has no independent security audit. Verifiers
 
 ## Examples and evidence
 
+- [MCP authorization in Node.js](https://umairinam76.github.io/Post-Quantum-Security/mcp/) checks signed policies, revision and caller scope with seven in-memory tests.
+
 - [Node.js and Python benchmarks](https://umairinam76.github.io/Post-Quantum-Security/benchmarks/): Verification latency with reproducible scripts.
 
 - [OpenAI tool policies](https://umairinam76.github.io/Post-Quantum-Security/openai/)
