@@ -41,7 +41,9 @@ jobs:
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 2 --max-time 120 https://update.code.visualstudio.com/latest/linux-x64/stable -o "$RUNNER_TEMP/code.tar.gz"
           tar xzf "$RUNNER_TEMP/code.tar.gz" -C "$RUNNER_TEMP/editor" --strip-components=1
           "$RUNNER_TEMP/editor/bin/code" --version
-          xvfb-run -a "$RUNNER_TEMP/editor/code" --disable-gpu --disable-updates --skip-welcome --skip-release-notes \
+          # The ephemeral runner lacks a configured Electron setuid helper.
+          # Use an empty profile and synthetic input only for this test process.
+          xvfb-run -a "$RUNNER_TEMP/editor/code" --no-sandbox --disable-gpu --disable-updates --skip-welcome --skip-release-notes \
             --user-data-dir="$RUNNER_TEMP/profile" --extensions-dir="$RUNNER_TEMP/extensions" \
             --extensionDevelopmentPath="$RUNNER_TEMP/package/extension" \
             --extensionTestsPath="$GITHUB_WORKSPACE/vscode/host-test.cjs"
