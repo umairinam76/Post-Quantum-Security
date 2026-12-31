@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>PQStamp engineering updates</title>
+    <link>https://umairinam76.github.io/Post-Quantum-Security/</link>
+    <description>Examples, compatibility checks and measurements for signed AI application policies.</description>
+    <language>en</language>
+    <atom:link rel="self" href="https://umairinam76.github.io/Post-Quantum-Security/updates.xml" type="application/rss+xml" />
+    <item>
+      <title>MCP tool authorization in Node.js with signed policies</title>
+      <link>https://umairinam76.github.io/Post-Quantum-Security/mcp/</link>
+      <guid>https://umairinam76.github.io/Post-Quantum-Security/mcp/</guid>
+      <description>Run seven MCP client and server tests with PQStamp. Check the approved policy, active revision and caller scope before an availability tool reads the calendar.</description>
+      <pubDate>Thu, 31 Dec 2026 10:10:34 GMT</pubDate>
+    </item>
+    <item>
+      <title>AI agent security with signed tool policies</title>
+      <link>https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/</link>
+      <guid>https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/</guid>
+      <description>Test a refund policy with ML-DSA signatures. See which checks belong in PQStamp and which belong in your application before an agent calls a tool.</description>
+      <pubDate>Wed, 30 Dec 2026 22:41:23 GMT</pubDate>
+    </item>
+    <item>
+      <title>PQStamp verification latency in Node.js and Python</title>
+      <link>https://umairinam76.github.io/Post-Quantum-Security/benchmarks/</link>
+      <guid>https://umairinam76.github.io/Post-Quantum-Security/benchmarks/</guid>
+      <description>Reproduce a local ML-DSA-65 verification benchmark with 1 KiB and 64 KiB policies. Compare median and p95 latency using public PEM input.</description>
+      <pubDate>Wed, 30 Dec 2026 22:06:26 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sign in Python, verify in Node.js with ML-DSA-65</title>
+      <link>https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/</link>
+      <guid>https://umairinam76.github.io/Post-Quantum-Security/python-nodejs/</guid>
+      <description>Sign an AI refund policy in Python with PQStamp, verify the exact bytes in Node.js, and test two rejection cases. Includes pip and npm commands.</description>
+      <pubDate>Wed, 30 Dec 2026 17:35:34 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

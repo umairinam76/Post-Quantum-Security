@@ -149,7 +149,7 @@ This is a developer preview. It verifies integrity and signer authenticity again
 
 ## Tried the demo?
 
-[Report a compatibility issue or suggest an integration](https://github.com/umairinam76/Post-Quantum-Security/issues/new). Include your OS, `node -v`, and what you expected. Use synthetic examples only. Never post keys, proprietary prompts or production logs. For sensitive reports, follow [SECURITY.md](SECURITY.md).
+[Share a working result](https://github.com/umairinam76/Post-Quantum-Security/issues/1), [report a setup problem](https://github.com/umairinam76/Post-Quantum-Security/issues/new?template=compatibility.yml) or [suggest an integration](https://github.com/umairinam76/Post-Quantum-Security/issues/new). Include your OS, `node -v`, and what you expected. Use synthetic examples only. Never post keys, proprietary prompts or production logs. For sensitive reports, follow [SECURITY.md](SECURITY.md).
 
 ## Reproduce the checks
 

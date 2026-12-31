@@ -1,0 +1,53 @@
+name: "Report a PQStamp setup problem"
+description: "Tell us where a demo, installation or integration stopped working."
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Use synthetic data only. Leave out private keys, policies, customer details, access tokens and raw logs.
+        For sensitive concerns, use the [private reporting instructions](https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md).
+        If everything worked, [share a short result in the existing discussion](https://github.com/umairinam76/Post-Quantum-Security/issues/1) instead.
+  - type: dropdown
+    id: example
+    attributes:
+      label: Which example did you try?
+      options:
+        - Browser policy demo
+        - Node.js CLI
+        - Python package
+        - Python and Node.js handoff
+        - MCP client and server
+        - n8n release review
+        - GitHub Action
+        - Other integration
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Operating system, runtime and package version
+      description: "Give only version information. Skip anything you do not know."
+      placeholder: "Example — Linux x64, Node.js 24.24.0, pqstamp 0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you stop?
+      options:
+        - Finding the right instructions
+        - Installation or dependency setup
+        - Running the example
+        - Comparing the expected output
+        - Integrating with my application
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and what did you expect?
+      description: "Use the smallest synthetic example you can. Summarize any error in your own words."
+      placeholder: "I ran the example on a fresh install. I expected ... but saw ..."
+    validations:
+      required: true

@@ -14,6 +14,8 @@ This MIT-licensed developer preview has no independent security audit. Verifiers
 - [Source and API](https://github.com/umairinam76/Post-Quantum-Security): Code, usage and license.
 - [Security model](https://github.com/umairinam76/Post-Quantum-Security/blob/main/SECURITY.md): Limitations and private reporting.
 
+- [Engineering updates](https://umairinam76.github.io/Post-Quantum-Security/updates.xml) is an RSS feed of recent guides.
+
 ## Examples and evidence
 
 - [MCP authorization in Node.js](https://umairinam76.github.io/Post-Quantum-Security/mcp/) checks signed policies, revision and caller scope with seven in-memory tests.
