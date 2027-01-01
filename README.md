@@ -12,7 +12,9 @@ PQStamp signs and verifies small files with ML-DSA-65. Use it for prompts, agent
 
 **[AI agent security guide](https://umairinam76.github.io/Post-Quantum-Security/ai-agent-security/)** · Test an authorized lookup, a changed rule and a forbidden refund.
 
-**Want help integrating PQStamp?** The software is free under MIT. [Umair’s optional US$750 staging pilot](https://umair-portfolio-brown-one.vercel.app/pqstamp?utm_source=github&utm_medium=referral&utm_campaign=pqstamp_pilot&utm_content=readme) covers one action in one Node.js or Python service, four automated tests and a rollout checklist.
+**Planning a migration across your app?** [Build a free readiness plan](https://umair-portfolio-brown-one.vercel.app/pqstamp?utm_source=github&utm_medium=referral&utm_campaign=readiness) or [get the inventory template](https://umair-portfolio-brown-one.vercel.app/pqstamp/inventory). The planner reads supported build metadata locally. It does not scan websites or certify security.
+
+**Want help integrating PQStamp?** The software is free under MIT. [Umair’s optional US$750 staging pilot](https://umair-portfolio-brown-one.vercel.app/pqstamp/pilot?utm_source=github&utm_medium=referral&utm_campaign=pqstamp_pilot&utm_content=readme) covers one action in one Node.js or Python service, four automated tests and a rollout checklist.
 
 ## VS Code preview
 
